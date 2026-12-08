@@ -2,9 +2,9 @@
 Contributors: mostafas1990, kashani
 Tags: persian, farsi, jalali, shamsi, woocommerce
 Requires at least: 6.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -325,6 +325,9 @@ Theme code that calls Parsi Date's functions needs the code the switch gives you
 
 == Changelog ==
 
+= 1.0.4 =
+* Tested with WordPress 7.2.
+
 = 1.0.3 =
 * Fixed: Shift+Space now types a half-space (نیم‌فاصله) in the block editor, in the post title and in blocks, as it already did in the classic editor.
 
@@ -410,6 +413,9 @@ Theme code that calls Parsi Date's functions needs the code the switch gives you
 * Added Jalali media library date filters.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Tested with WordPress 7.2. No other changes.
 
 = 1.0.3 =
 The half-space shortcut (Shift+Space) now works in the block editor. Existing settings are kept.
