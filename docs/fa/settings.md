@@ -51,6 +51,7 @@ description: "نام دقیق بخش‌ها و گزینه‌ها، پیش‌فر
 | --- | --- | --- |
 | `enabled` | فونت پیشخوان (Admin font) | `true` |
 | `font` | فونت (Font) | `"vazirmatn"` |
+| `login_font` | اعمال روی صفحه ورود (Also apply on the login screen) | `true` |
 ## کلید نیم‌فاصله
 
 مسیر: نگارش / کلید نیم‌فاصله. `zwnj_editor`
@@ -69,7 +70,9 @@ description: "نام دقیق بخش‌ها و گزینه‌ها، پیش‌فر
 | `enabled` | ووکامرس (WooCommerce) | `true` |
 | `checkout_normalize` | اصلاح آنچه مشتری وارد می‌کند (Fix what customers type) | `true` |
 | `checkout_validate` | بررسی تلفن و کد پستی (Check phone numbers and postcodes) | `true` |
+| `checkout_mobile_only` | الزام به شماره موبایل (Require a mobile number) | `false` |
 | `national_id` | کد ملی (National ID) | `"off"` |
+| `national_id_allow_legal` | پذیرش شناسه ملی ۱۱ رقمی شرکت‌ها (Also accept 11-digit company legal IDs) | `false` |
 | `city_select` | فهرست شهرهای ایران (City list for Iran) | `false` |
 | `allowed_states` | استان‌هایی که به آنها ارسال می‌کنید (Provinces you deliver to) | `[]` |
 | `short_checkout` | پرداخت کوتاه‌تر وقتی چیزی ارسال نمی‌شود (Shorter checkout when nothing needs shipping) | `false` |

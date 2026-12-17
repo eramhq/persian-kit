@@ -140,15 +140,16 @@
 
     // Variations loaded over AJAX and download permissions added to an order.
     if (typeof MutationObserver !== 'undefined') {
+        var observeRoot = document.getElementById('wpbody-content') || document.body || document.documentElement;
         new MutationObserver(function (mutations) {
             mutations.forEach(function (mutation) {
                 Array.prototype.forEach.call(mutation.addedNodes, function (node) {
-                    if (node.nodeType === 1) {
+                    if (node.nodeType === 1 && ((node.matches && node.matches(DATE_FIELDS + ', ' + TIME_FIELDS)) || (node.querySelector && node.querySelector(DATE_FIELDS + ', ' + TIME_FIELDS)))) {
                         upgrade(node);
                     }
                 });
             });
-        }).observe(document.documentElement, { childList: true, subtree: true });
+        }).observe(observeRoot, { childList: true, subtree: true });
     }
 
     $(document.body).on('wc-init-datepickers', function () {

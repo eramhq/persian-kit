@@ -131,7 +131,7 @@ class Cf7IranianFields
 
         $atts = [
             'size'         => $tag->get_size_option('40'),
-            'maxlength'    => $tag->get_maxlength_option('40'),
+            'maxlength'    => $tag->get_maxlength_option((string) $field['maxlength']),
             'class'        => $tag->get_class_option($class),
             'id'           => $tag->get_id_option(),
             'tabindex'     => $tag->get_option('tabindex', 'signed_int', true),

@@ -288,9 +288,9 @@ persian_kit_number_format('۱۲۳۴۵۶۷');    // 1,234,567
 persian_kit_number_format(1234567, '٬'); // 1٬234٬567
 ```
 
-#### `persian_kit_number_to_words(int|float $number): string`
+#### `persian_kit_number_to_words(int|float|string $number): string`
 
-Spells a number out in Persian. Supports negatives and decimals (`ممیز`), and returns `صفر` for zero.
+Spells a number out in Persian. Supports negatives, decimals (`ممیز`), and numeric strings (including Persian/Arabic digits and high-precision decimals), and returns `صفر` for zero.
 
 Throws `FormatException` for floats beyond `PHP_INT_MAX` or with more precision than a float holds.
 
@@ -364,7 +364,16 @@ persian_kit_currency_convert(100, 'toman', 'rial'); // 1000
 persian_kit_currency_convert(1235, 'rial', 'toman'); // 123.5
 ```
 
-Both currency helpers accept `'toman'` or `'rial'` (case-insensitive) and throw `InvalidArgumentException` for any other unit.
+#### `persian_kit_currency_parse(string $input, string $defaultUnit = 'toman'): Amount`
+
+Parses a human-typed or formatted Toman/Rial string (with Persian/Arabic/ASCII digits, separators, and optional `تومان`/`ریال` labels) into an abzar `Amount` value object.
+
+```php
+$amount = persian_kit_currency_parse('۱،۵۰۰،۰۰۰ تومان');
+$amount->inToman(); // 1500000
+```
+
+All currency helpers accept `'toman'` or `'rial'` (case-insensitive) and throw `InvalidArgumentException` for any other unit.
 
 ### Script Detection
 

@@ -68,10 +68,10 @@ if (missing.length > 0) {
     process.exit(1);
 }
 
-// Size budgets, in bytes. The date picker bundle is about 137 kB with only
+// Size budgets, in bytes. The date picker bundle is about 156 kB with only
 // the Persian calendar; importing intl-datepicker/full adds every calendar.
 const budgets = {
-    'public/js/datepicker.js': 160 * 1024,
+    'public/js/datepicker.js': 170 * 1024,
 };
 
 const oversized = Object.entries(budgets).filter(([output, limit]) => statSync(resolve(root, output)).size > limit);

@@ -101,11 +101,30 @@ class ConflictDetector
                     __('Shipping methods: courier, Tipax and post', 'persian-kit'),
                 ],
                 'recommendations' => [
-                    ['key' => 'woocommerce.city_select', 'label' => __('City suggestions', 'persian-kit'), 'action' => 'leave_off'],
-                    ['key' => 'woocommerce.allowed_states', 'label' => __('Provinces you ship to', 'persian-kit'), 'action' => 'leave_off'],
+                    ['key' => 'woocommerce.city_select', 'label' => __('City list for Iran', 'persian-kit'), 'action' => 'leave_off'],
+                    ['key' => 'woocommerce.allowed_states', 'label' => __('Provinces you deliver to', 'persian-kit'), 'action' => 'leave_off'],
                 ],
-                'note'    => __('Its province and city fields replace WooCommerce\'s, so Persian Kit\'s city suggestions and province list stay off while it is active.', 'persian-kit'),
+                'note'    => __('Its province and city fields replace WooCommerce\'s, so Persian Kit\'s city list and province limit stay off while it is active.', 'persian-kit'),
                 'import'  => 'persian-woocommerce-shipping',
+            ],
+            'wp-shamsi/wp-shamsi.php' => [
+                'name'    => 'WP-Shamsi',
+                'type'    => 'overlap',
+                'summary' => __('WP-Shamsi is already handling Jalali dates and Persian numbers.', 'persian-kit'),
+                'handles' => [
+                    __('Jalali dates', 'persian-kit'),
+                    __('Digit conversion in content', 'persian-kit'),
+                    __('Admin font styling', 'persian-kit'),
+                ],
+                'recommendations' => [
+                    ['key' => 'date_conversion', 'label' => __('Jalali dates', 'persian-kit'), 'action' => 'turn_off'],
+                    ['key' => 'digit_conversion', 'label' => __('Persian digits', 'persian-kit'), 'action' => 'turn_off'],
+                    ['key' => 'admin_font', 'label' => __('Admin font', 'persian-kit'), 'action' => 'turn_off'],
+                    ['key' => 'char_normalization', 'label' => __('Persian ی and ک', 'persian-kit'), 'action' => 'keep_on'],
+                    ['key' => 'zwnj_editor', 'label' => __('Half-space key', 'persian-kit'), 'action' => 'keep_on'],
+                    ['key' => 'utilities', 'label' => __('Persian slugs', 'persian-kit'), 'action' => 'keep_on'],
+                ],
+                'note' => __('Turn off overlapping date, digit and font features in one of the plugins to avoid double conversion.', 'persian-kit'),
             ],
         ];
     }

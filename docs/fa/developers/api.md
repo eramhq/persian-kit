@@ -136,7 +136,7 @@ persian_kit_number_format(int|float|string $number, string $separator = ','): st
 ```
 
 ```text
-persian_kit_number_to_words(int|float $number): string;
+persian_kit_number_to_words(int|float|string $number): string;
 ```
 
 ```text
@@ -161,6 +161,10 @@ persian_kit_currency_format( int|float|string $amount, string $unit = 'toman', b
 
 ```text
 persian_kit_currency_convert(int|float $amount, string $from, string $to): int|float;
+```
+
+```text
+persian_kit_currency_parse(string $input, string $defaultUnit = 'toman'): Amount;
 ```
 
 ```text

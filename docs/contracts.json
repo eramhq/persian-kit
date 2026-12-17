@@ -45,7 +45,8 @@
             "label": "Admin font",
             "defaults": {
                 "enabled": true,
-                "font": "vazirmatn"
+                "font": "vazirmatn",
+                "login_font": true
             },
             "requirements": []
         },
@@ -64,7 +65,9 @@
                 "enabled": true,
                 "checkout_normalize": true,
                 "checkout_validate": true,
+                "checkout_mobile_only": false,
                 "national_id": "off",
+                "national_id_allow_legal": false,
                 "city_select": false,
                 "allowed_states": [],
                 "short_checkout": false,
@@ -246,6 +249,20 @@
             ],
             "return": "string"
         },
+        "persian_kit_currency_parse": {
+            "parameters": [
+                {
+                    "name": "input",
+                    "type": "string"
+                },
+                {
+                    "name": "defaultUnit",
+                    "type": "string",
+                    "default": "toman"
+                }
+            ],
+            "return": "PersianKit\\Dependencies\\Eram\\Abzar\\Money\\Amount"
+        },
         "persian_kit_date": {
             "parameters": [
                 {
@@ -399,7 +416,7 @@
             "parameters": [
                 {
                     "name": "number",
-                    "type": "int|float"
+                    "type": "string|int|float"
                 }
             ],
             "return": "string"
@@ -668,6 +685,10 @@
             "kind": "filter",
             "arguments": 2
         },
+        "persian_kit_search_filter": {
+            "kind": "filter",
+            "arguments": 2
+        },
         "persian_kit_should_normalize": {
             "kind": "filter",
             "arguments": 4
@@ -680,21 +701,25 @@
             "kind": "filter",
             "arguments": 1
         },
+        "persian_kit_woocommerce_phone_format": {
+            "kind": "filter",
+            "arguments": 2
+        },
         "persian_kit_woocommerce_validate": {
             "kind": "filter",
             "arguments": 4
         }
     },
     "requirements": {
-        "Version": "1.0.4",
+        "Version": "1.1.0",
         "Requires at least": "6.8",
         "Requires PHP": "8.1",
         "WC requires at least": "9.9",
         "WC tested up to": "11.1.2",
         "composer": {
             "php": ">=8.1",
-            "eram/daynum": "^1.0@beta",
-            "eram/abzar": "^0.8@beta"
+            "eram/daynum": "^1.0.0-beta.5",
+            "eram/abzar": "^0.9"
         },
         "bundled": {
             "eram/abzar": {

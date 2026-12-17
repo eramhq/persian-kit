@@ -108,6 +108,7 @@ class Cf7DateField
     {
         if (!is_string($submitted) || !is_object($mailTag) || !method_exists($mailTag, 'get_option')
             || !empty($mailTag->get_option('format')) || !empty($mailTag->get_option('do_not_heat'))
+            || $this->isGregorianField($mailTag)
             || !$this->sentInPersian()
         ) {
             return $replaced;
@@ -121,6 +122,30 @@ class Cf7DateField
         }
 
         return $html ? esc_html($jalali) : $jalali;
+    }
+
+    /**
+     * Respects [date name gregorian] opt-out tags in emails as well as on the form.
+     */
+    private function isGregorianField(object $mailTag): bool
+    {
+        if (!method_exists($mailTag, 'field_name') || !class_exists('WPCF7_Submission')) {
+            return false;
+        }
+
+        $submission = \WPCF7_Submission::get_instance();
+        $form = $submission !== null ? $submission->get_contact_form() : null;
+        if ($form === null) {
+            return false;
+        }
+
+        foreach ($form->scan_form_tags(['name' => $mailTag->field_name()]) as $tag) {
+            if ($tag->has_option('gregorian')) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**

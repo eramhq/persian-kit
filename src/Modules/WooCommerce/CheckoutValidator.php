@@ -2,6 +2,8 @@
 
 namespace PersianKit\Modules\WooCommerce;
 
+use PersianKit\Dependencies\Eram\Abzar\Validation\Details\PhoneNumberDetails;
+
 defined('ABSPATH') || exit;
 
 /**
@@ -13,6 +15,13 @@ defined('ABSPATH') || exit;
  */
 class CheckoutValidator
 {
+    private bool $mobileOnly;
+
+    public function __construct(bool $mobileOnly = false)
+    {
+        $this->mobileOnly = $mobileOnly;
+    }
+
     public function register(): void
     {
         add_action('woocommerce_after_checkout_validation', [$this, 'validateClassicCheckout'], 10, 2);
@@ -90,14 +99,24 @@ class CheckoutValidator
         $errors = [];
 
         $phone = $address['phone'] ?? '';
-        if (is_string($phone) && $phone !== '' && self::shouldValidate('phone', $group, $phone)
-            && !persian_kit_validate_phone($phone)->isValid()
-        ) {
-            $errors['phone'] = sprintf(
-                /* translators: %s: field label, such as "Billing phone". */
-                __('%s is not a valid Iranian phone number.', 'persian-kit'),
-                $group === 'shipping' ? __('Shipping phone', 'persian-kit') : __('Billing phone', 'persian-kit')
-            );
+        if (is_string($phone) && $phone !== '' && self::shouldValidate('phone', $group, $phone)) {
+            $phoneResult = persian_kit_validate_phone($phone);
+            $detail = $phoneResult->detail();
+            $label = $group === 'shipping' ? __('Shipping phone', 'persian-kit') : __('Billing phone', 'persian-kit');
+
+            if (!$phoneResult->isValid()) {
+                $errors['phone'] = sprintf(
+                    /* translators: %s: field label, such as "Billing phone". */
+                    __('%s is not a valid Iranian phone number.', 'persian-kit'),
+                    $label
+                );
+            } elseif ($this->mobileOnly && (!$detail instanceof PhoneNumberDetails || !$detail->isMobile())) {
+                $errors['phone'] = sprintf(
+                    /* translators: %s: field label, such as "Billing phone". */
+                    __('%s must be a valid Iranian mobile number.', 'persian-kit'),
+                    $label
+                );
+            }
         }
 
         $postcode = $address['postcode'] ?? '';
@@ -117,15 +136,23 @@ class CheckoutValidator
     /**
      * Shared by the classic and the block checkout field.
      */
-    public static function nationalIdError(string $value): ?string
+    public static function nationalIdError(string $value, bool $allowLegalId = false): ?string
     {
-        if ($value === '' || !self::shouldValidate('national_id', 'billing', $value)
-            || persian_kit_validate_national_id($value)->isValid()
-        ) {
+        if ($value === '' || !self::shouldValidate('national_id', 'billing', $value)) {
             return null;
         }
 
-        return __('The national ID is not valid. Check the 10 digits on the national card.', 'persian-kit');
+        if (persian_kit_validate_national_id($value)->isValid()) {
+            return null;
+        }
+
+        if ($allowLegalId && persian_kit_validate_legal_id($value)->isValid()) {
+            return null;
+        }
+
+        return $allowLegalId
+            ? __('Enter a valid 10-digit national ID or 11-digit company legal ID.', 'persian-kit')
+            : __('The national ID is not valid. Check the 10 digits on the national card.', 'persian-kit');
     }
 
     /**

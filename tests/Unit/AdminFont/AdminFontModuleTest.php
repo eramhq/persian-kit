@@ -157,8 +157,9 @@ class AdminFontModuleTest extends TestCase
         $module = $this->makeModule();
 
         $this->assertSame([
-            'enabled' => true,
-            'font'    => 'vazirmatn',
+            'enabled'    => true,
+            'font'       => 'vazirmatn',
+            'login_font' => false,
         ], $module->sanitizeSettings([
             'enabled' => true,
             'font'    => 'unknown-font',
@@ -169,8 +170,8 @@ class AdminFontModuleTest extends TestCase
     public function test_sanitize_settings_keeps_bundled_font(string $font): void
     {
         $this->assertSame(
-            ['enabled' => true, 'font' => $font],
-            $this->makeModule()->sanitizeSettings(['enabled' => true, 'font' => $font])
+            ['enabled' => true, 'font' => $font, 'login_font' => true],
+            $this->makeModule()->sanitizeSettings(['enabled' => true, 'font' => $font, 'login_font' => true])
         );
     }
 

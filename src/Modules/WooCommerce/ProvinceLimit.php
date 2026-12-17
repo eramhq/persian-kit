@@ -138,11 +138,18 @@ class ProvinceLimit
         }
 
         $single = $this->allowed[0];
+        if ($this->allNames === [] && function_exists('WC')) {
+            $states = WC()->countries->get_states(self::COUNTRY);
+            if (is_array($states) && $states !== []) {
+                $this->allNames = $states;
+            }
+        }
+
         if ($this->allNames !== [] && !isset($this->allNames[$single])) {
             return $value;
         }
 
-        if (is_string($value) && $value !== '' && ($this->allNames === [] || isset($this->allNames[$value]))) {
+        if (is_string($value) && $value !== '' && isset($this->allNames[$value])) {
             return $value;
         }
 

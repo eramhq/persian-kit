@@ -31,7 +31,7 @@ defined('ABSPATH') || exit;
                     <button type="button" class="button" @click="goTo('review')"><?php esc_html_e('Back', 'persian-kit'); ?></button>
                     <span class="persian-kit-switch__spacer"></span>
                     <template x-if="current.deactivate.url && canDeactivate">
-                        <a class="button button-primary" :href="current.deactivate.url" @click="saveChoices()" x-text="deactivateLabel"></a>
+                        <a class="button button-primary" :href="current.deactivate.url" @click.prevent="deactivateSource()" x-text="deactivateLabel"></a>
                     </template>
                     <template x-if="!current.deactivate.url || !canDeactivate">
                         <button type="button" class="button button-primary" disabled x-text="deactivateLabel"></button>
@@ -144,7 +144,7 @@ defined('ABSPATH') || exit;
                                     <td>
                                         <span x-show="row.before || row.after">
                                             <span class="persian-kit-switch__before" x-text="row.before"></span>
-                                            <span aria-hidden="true" x-show="row.after">←</span>
+                                            <span aria-hidden="true" x-show="row.after"><?php echo is_rtl() ? '←' : '→'; ?></span>
                                             <span class="persian-kit-switch__after" x-text="row.after"></span>
                                         </span>
                                         <small x-show="row.reason" x-text="row.reason"></small>
@@ -167,8 +167,17 @@ defined('ABSPATH') || exit;
         <div class="persian-kit-switch__actions">
             <a class="button" :href="csvUrl" x-show="csvUrl"><?php esc_html_e('Download the report (CSV)', 'persian-kit'); ?></a>
             <span class="persian-kit-switch__spacer"></span>
-            <button type="button" class="button" @click="confirmingUndo = true" x-show="current.can_undo && !confirmingUndo" :disabled="busy"><?php esc_html_e('Undo the import', 'persian-kit'); ?></button>
-            <button type="button" class="button-link" @click="forget()" x-show="current.can_undo && !confirmingUndo" :disabled="busy"><?php esc_html_e('Forget undo data', 'persian-kit'); ?></button>
+            <button type="button" class="button" @click="confirmingUndo = true; confirmingForget = false" x-show="current.can_undo && !confirmingUndo && !confirmingForget" :disabled="busy"><?php esc_html_e('Undo the import', 'persian-kit'); ?></button>
+            <button type="button" class="button-link" @click="confirmingForget = true; confirmingUndo = false" x-show="current.can_undo && !confirmingUndo && !confirmingForget" :disabled="busy"><?php esc_html_e('Forget undo data', 'persian-kit'); ?></button>
+        </div>
+
+        <div class="persian-kit-batch-confirm" x-show="confirmingForget">
+            <p><strong><?php esc_html_e('Delete undo data and this import report?', 'persian-kit'); ?></strong></p>
+            <p><?php esc_html_e('This removes the report and undo log permanently and cannot be undone.', 'persian-kit'); ?></p>
+            <p class="persian-kit-batch-actions">
+                <button type="button" class="button button-primary" @click="forget()" :disabled="busy"><?php esc_html_e('Delete permanently', 'persian-kit'); ?></button>
+                <button type="button" class="button" @click="confirmingForget = false"><?php esc_html_e('Cancel', 'persian-kit'); ?></button>
+            </p>
         </div>
 
         <div class="persian-kit-batch-confirm" x-show="confirmingUndo">

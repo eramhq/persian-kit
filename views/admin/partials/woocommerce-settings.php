@@ -23,11 +23,15 @@ $sections = WooCommerceModule::sections();
 $checkoutOptions = [
     'checkout_normalize' => [
         'label' => __('Fix what customers type', 'persian-kit'),
-        'help'  => __('English digits in phone numbers and postcodes, Persian ی and ک in names.', 'persian-kit'),
+        'help'  => __('Saves Iranian phone numbers as 09xxxxxxxxx, English digits in postcodes and coupon codes, and Persian ی and ک in names and order notes.', 'persian-kit'),
     ],
     'checkout_validate'  => [
         'label' => __('Check phone numbers and postcodes', 'persian-kit'),
         'help'  => __('For addresses in Iran only.', 'persian-kit'),
+    ],
+    'checkout_mobile_only' => [
+        'label' => __('Require a mobile number', 'persian-kit'),
+        'help'  => __('Rejects landlines such as 021 at checkout when phone checks are on.', 'persian-kit'),
     ],
     'city_select'        => [
         'label' => __('City list for Iran', 'persian-kit'),
@@ -107,6 +111,22 @@ $sectionStart = static function (string $id, string $descriptionHtml = '') use (
                         </div>
                         <?php // Sent when no box is ticked, or the boxes are off, so the list is saved empty. ?>
                         <input type="hidden" name="persian_kit_settings[woocommerce][allowed_states][]" value="">
+                        <div class="persian-kit-provinces__toolbar" x-show="scope === 'only'"<?php echo $allowedStates === [] ? ' x-cloak' : ''; ?>>
+                            <span class="persian-kit-provinces__count" x-text="ticked + ' / <?php echo (int) count($provinces); ?>'"></span>
+                            <span class="persian-kit-provinces__actions">
+                                <button
+                                    type="button"
+                                    class="button-link"
+                                    @click="$el.closest('fieldset').querySelectorAll('.persian-kit-provinces input[type=checkbox]').forEach((cb) => { cb.checked = true; }); ticked = <?php echo (int) count($provinces); ?>; $el.closest('form')?.dispatchEvent(new Event('change', { bubbles: true }));"
+                                ><?php esc_html_e('Select all', 'persian-kit'); ?></button>
+                                <span aria-hidden="true">·</span>
+                                <button
+                                    type="button"
+                                    class="button-link"
+                                    @click="$el.closest('fieldset').querySelectorAll('.persian-kit-provinces input[type=checkbox]').forEach((cb) => { cb.checked = false; }); ticked = 0; $el.closest('form')?.dispatchEvent(new Event('change', { bubbles: true }));"
+                                ><?php esc_html_e('Clear all', 'persian-kit'); ?></button>
+                            </span>
+                        </div>
                         <?php // Hidden and off while "All provinces" is picked, so the boxes send nothing. ?>
                         <ul class="persian-kit-provinces" x-show="scope === 'only'"<?php echo $allowedStates === [] ? ' x-cloak' : ''; ?>>
                             <?php foreach ($provinces as $code => $name) : ?>
@@ -125,7 +145,7 @@ $sectionStart = static function (string $id, string $descriptionHtml = '') use (
                                 </li>
                             <?php endforeach; ?>
                         </ul>
-                        <p class="persian-kit-provinces__hint persian-kit-warning" x-show="scope === 'only' && ticked === 0" x-cloak>
+                        <p class="persian-kit-provinces__hint persian-kit-warning" role="alert" x-show="scope === 'only' && ticked === 0" x-cloak>
                             <?php esc_html_e('Pick at least one province. Until then, all provinces are listed.', 'persian-kit'); ?>
                         </p>
                     </fieldset>
@@ -135,7 +155,10 @@ $sectionStart = static function (string $id, string $descriptionHtml = '') use (
                 </li>
             <?php endif; ?>
 
-            <li class="persian-kit-option persian-kit-option--select">
+            <li
+                class="persian-kit-option persian-kit-option--select"
+                x-data="{ nationalIdMode: '<?php echo esc_js((string) $nationalId); ?>' }"
+            >
                 <label class="persian-kit-option__label" for="persian-kit-national-id">
                     <?php esc_html_e('National ID at checkout', 'persian-kit'); ?>
                 </label>
@@ -143,6 +166,7 @@ $sectionStart = static function (string $id, string $descriptionHtml = '') use (
                     id="persian-kit-national-id"
                     name="persian_kit_settings[woocommerce][national_id]"
                     aria-describedby="persian-kit-national-id-help"
+                    x-model="nationalIdMode"
                 >
                     <?php foreach ($nationalIdModes as $value => $label) : ?>
                         <option value="<?php echo esc_attr($value); ?>" <?php selected($nationalId, $value); ?>>
@@ -151,8 +175,20 @@ $sectionStart = static function (string $id, string $descriptionHtml = '') use (
                     <?php endforeach; ?>
                 </select>
                 <span class="persian-kit-option__help" id="persian-kit-national-id-help">
-                    <?php esc_html_e('Shown on the order and in emails.', 'persian-kit'); ?>
+                    <?php esc_html_e('Shown and editable on the order, and shown in emails. Checked for Iranian addresses only.', 'persian-kit'); ?>
                 </span>
+                <div class="persian-kit-option__sub" x-show="nationalIdMode !== 'off'"<?php echo $nationalId === NationalIdField::OFF ? ' x-cloak' : ''; ?>>
+                    <label>
+                        <input type="hidden" name="persian_kit_settings[woocommerce][national_id_allow_legal]" value="0">
+                        <input
+                            type="checkbox"
+                            name="persian_kit_settings[woocommerce][national_id_allow_legal]"
+                            value="1"
+                            <?php checked(!empty($moduleSettings['national_id_allow_legal'])); ?>
+                        >
+                        <?php esc_html_e('Also accept 11-digit company legal IDs', 'persian-kit'); ?>
+                    </label>
+                </div>
             </li>
         </ul>
     </div>

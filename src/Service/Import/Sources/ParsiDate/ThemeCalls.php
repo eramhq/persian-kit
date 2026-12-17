@@ -37,7 +37,9 @@ final class ThemeCalls
                     $plugin
                 ),
                 $unguarded !== []
-                    ? __('These calls stop the page with an error once it is inactive. Copy the code below into your theme\'s functions.php, or change the calls.', 'persian-kit')
+                    ? ($snippet !== ''
+                        ? __('These calls stop the page with an error once it is inactive. Copy the code below into your theme\'s functions.php, or change the calls.', 'persian-kit')
+                        : __('These calls stop the page with an error once it is inactive. Update or guard them with function_exists() before deactivating.', 'persian-kit'))
                     : __('These calls are inside a function_exists() check: once it is inactive they print nothing.', 'persian-kit'),
                 array_map(static fn (array $call): array => [
                     'label'  => $call['file'] . ':' . $call['line'] . ' ' . $call['function'] . '()',
@@ -48,7 +50,9 @@ final class ThemeCalls
                 [
                     'snippet'           => $snippet,
                     'snippet_help'      => __('Defines each function with Persian Kit\'s, only while nothing else defines it.', 'persian-kit'),
-                    'acknowledge_label' => __('I have added the code or changed these calls', 'persian-kit'),
+                    'acknowledge_label' => $snippet !== ''
+                        ? __('I have added the code or changed these calls', 'persian-kit')
+                        : __('I have reviewed and updated these calls', 'persian-kit'),
                     'truncated'         => $scan['truncated'],
                 ]
             );

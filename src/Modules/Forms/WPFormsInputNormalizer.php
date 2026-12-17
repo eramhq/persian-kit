@@ -2,6 +2,8 @@
 
 namespace PersianKit\Modules\Forms;
 
+use PersianKit\Dependencies\Eram\Abzar\Exception\AbzarException;
+
 defined('ABSPATH') || exit;
 
 /**
@@ -27,10 +29,10 @@ class WPFormsInputNormalizer
     public const SCRIPT = 'persian-kit-wpforms-digits';
 
     /** Field types whose digits become English. */
-    private const DIGIT_TYPES = ['number', 'number-slider', 'payment-single', 'persian-kit-date'];
+    private const DIGIT_TYPES = ['number', 'number-slider', 'payment-single', 'persian-kit-date', 'phone'];
 
     /** Of those, the ones people type digits into: the slider slides, the date has its picker. */
-    private const TYPED_TYPES = ['number', 'payment-single'];
+    private const TYPED_TYPES = ['number', 'payment-single', 'phone'];
 
     public function register(): void
     {
@@ -58,12 +60,31 @@ class WPFormsInputNormalizer
             $iranianType = WPFormsIranianFields::iranianType($field);
             if ($iranianType !== null) {
                 $entry['fields'][$id] = IranianFieldTypes::normalize($iranianType, $entry['fields'][$id]);
+            } elseif (($field['type'] ?? '') === 'payment-single') {
+                $entry['fields'][$id] = self::normalizeCurrency($entry['fields'][$id]);
             } elseif (in_array($field['type'] ?? '', self::DIGIT_TYPES, true)) {
                 $entry['fields'][$id] = persian_kit_to_english_digits($entry['fields'][$id]);
             }
         }
 
         return $entry;
+    }
+
+    /**
+     * Parses Persian separators/currency words (e.g. "۱۵۰،۰۰۰ تومان") via abzar 0.9+
+     * when present, otherwise converts digits to English.
+     */
+    private static function normalizeCurrency(string $value): string
+    {
+        if (preg_match('/[،٬٬\x{060C}\x{066C}]|تومان|تومن|ریال/u', $value) === 1) {
+            try {
+                return (string) persian_kit_currency_parse($value)->inToman();
+            } catch (AbzarException) {
+                // Fall through to plain digit normalization.
+            }
+        }
+
+        return persian_kit_to_english_digits($value);
     }
 
     /**

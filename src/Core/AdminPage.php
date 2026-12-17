@@ -95,6 +95,7 @@ class AdminPage
     {
         add_action('admin_menu', [$this, 'addMenu']);
         add_action('admin_post_persian_kit_dismiss_welcome', [$this, 'handleDismissWelcome']);
+        add_action('wp_ajax_persian_kit_dismiss_welcome', [$this, 'handleAjaxDismissWelcome']);
         add_action('wp_ajax_persian_kit_seen_integrations', [$this, 'handleSeenIntegrations']);
         add_filter('plugin_action_links_' . plugin_basename(PERSIAN_KIT_MAIN_FILE), [$this, 'addSettingsLink']);
         add_filter('plugin_row_meta', [$this, 'addDocsLink'], 10, 2);
@@ -348,7 +349,9 @@ class AdminPage
     {
         return array_values(array_filter($reports, static function (array $report) use ($moduleKey): bool {
             foreach ($report['recommendations'] as $recommendation) {
-                if ($recommendation['key'] === $moduleKey && in_array($recommendation['action'], ['turn_off', 'leave_off'], true)) {
+                $key = (string) ($recommendation['key'] ?? '');
+                $matches = $key === $moduleKey || str_starts_with($key, $moduleKey . '.');
+                if ($matches && in_array($recommendation['action'], ['turn_off', 'leave_off'], true)) {
                     return true;
                 }
             }
@@ -440,6 +443,19 @@ class AdminPage
 
         $tab = isset($_POST['tab']) ? sanitize_key(wp_unslash($_POST['tab'])) : '';
         $this->markIntegrationsSeen(in_array($tab, ['woocommerce', 'integrations'], true) ? $tab : null);
+
+        wp_send_json_success();
+    }
+
+    public function handleAjaxDismissWelcome(): void
+    {
+        if (!current_user_can('manage_options')) {
+            wp_send_json_error(null, 403);
+        }
+
+        check_ajax_referer('persian_kit_dismiss_welcome');
+
+        delete_option(InstallManager::WELCOME_OPTION);
 
         wp_send_json_success();
     }

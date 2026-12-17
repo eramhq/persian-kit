@@ -32,10 +32,13 @@ defined('ABSPATH') || exit;
                     <p>
                         <button type="button" class="button" @click="copy(item.extra.snippet)"><?php esc_html_e('Copy', 'persian-kit'); ?></button>
                         <button type="button" class="button" @click="rescan()" :disabled="busy"><?php esc_html_e('Scan again', 'persian-kit'); ?></button>
-                        <span x-show="copied" class="description"><?php esc_html_e('Copied.', 'persian-kit'); ?></span>
+                        <span x-show="copied" role="status" aria-live="polite" class="description"><?php esc_html_e('Copied.', 'persian-kit'); ?></span>
                     </p>
                 </div>
             </template>
+            <p x-show="item.extra && item.extra.truncated" class="persian-kit-warning">
+                <?php esc_html_e('This theme has many PHP files, so the scan stopped early. Search your theme folder for any other calls before deactivating.', 'persian-kit'); ?>
+            </p>
             <template x-if="item.acknowledge || item.blocking">
                 <label class="persian-kit-switch__option">
                     <input type="checkbox" x-model="acknowledged[item.key]">

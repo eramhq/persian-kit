@@ -67,18 +67,34 @@ $selectedPostTypes = array_values(array_diff(array_keys($postTypeLabels), ['atta
             <span x-show="!isResuming"><?php esc_html_e('Fix posts…', 'persian-kit'); ?></span>
         </button>
 
-        <a
-            href="#"
-            @click.prevent="restart()"
+        <button
+            type="button"
+            class="button"
+            @click="pause()"
+            x-show="running"
+        >
+            <?php esc_html_e('Pause', 'persian-kit'); ?>
+        </button>
+
+        <button
+            type="button"
+            class="button-link persian-kit-batch-restart"
+            @click="restart()"
             x-show="isResuming && !running"
-            class="persian-kit-batch-restart"
         >
             <?php esc_html_e('Start over', 'persian-kit'); ?>
-        </a>
+        </button>
     </div>
 
-    <p x-show="settingsDirty" class="description persian-kit-warning">
+    <p x-show="settingsDirty" class="description persian-kit-warning" role="status">
         <?php esc_html_e('Save your settings first. The fix uses the saved settings.', 'persian-kit'); ?>
+        <button
+            type="button"
+            class="button button-small"
+            @click="document.getElementById('persian-kit-settings-form')?.requestSubmit()"
+        >
+            <?php esc_html_e('Save settings now', 'persian-kit'); ?>
+        </button>
     </p>
 
     <!-- Confirmation -->

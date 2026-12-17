@@ -2,29 +2,21 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Persian Kit 1.0.4\n"
+"Project-Id-Version: Persian Kit: Complete Persian/Jalali Pack 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/persian-kit\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-10T09:20:58+00:00\n"
+"POT-Creation-Date: 2026-12-17T02:57:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: persian-kit\n"
 
 #. Plugin Name of the plugin
 #: persian-kit.php
-#: src/Core/AdminPage.php:145
-#: src/Core/AdminPage.php:146
-#: src/Core/ConflictDetector.php:177
-#: src/Service/Assets/AssetManager.php:45
-#: src/Service/Import/PluginsScreenNotice.php:56
-#: views/admin/partials/footer.php:37
-#: views/admin/partials/header.php:35
-#: views/admin/partials/switch-review.php:61
-msgid "Persian Kit"
+msgid "Persian Kit: Complete Persian/Jalali Pack"
 msgstr ""
 
 #. Plugin URI of the plugin
@@ -66,19 +58,19 @@ msgstr ""
 msgid "Needs %1$s %2$s or newer (this site has %3$s)."
 msgstr ""
 
-#: src/Core/AdminPage.php:117
+#: src/Core/AdminPage.php:118
 #: views/admin/partials/switch-review.php:54
-#: public/js/admin.js:4456
+#: public/js/admin.js:4461
 msgid "Settings"
 msgstr ""
 
-#: src/Core/AdminPage.php:135
+#: src/Core/AdminPage.php:136
 #: views/admin/partials/header.php:26
 #: views/admin/partials/integrations-tab.php:54
 msgid "Docs"
 msgstr ""
 
-#: src/Core/AdminPage.php:136
+#: src/Core/AdminPage.php:137
 #: views/admin/partials/footer.php:22
 #: views/admin/partials/header.php:48
 #: views/admin/partials/integration-card.php:53
@@ -86,49 +78,63 @@ msgstr ""
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: src/Core/AdminPage.php:320
+#: src/Core/AdminPage.php:146
+#: src/Core/AdminPage.php:147
+#: src/Core/ConflictDetector.php:196
+#: src/Service/Assets/AssetManager.php:45
+#: src/Service/Health/SiteHealth.php:58
+#: src/Service/Health/SiteHealth.php:116
+#: src/Service/Health/SiteHealth.php:136
+#: src/Service/Import/PluginsScreenNotice.php:56
+#: views/admin/partials/footer.php:37
+#: views/admin/partials/header.php:35
+#: views/admin/partials/switch-review.php:61
+msgid "Persian Kit"
+msgstr ""
+
+#: src/Core/AdminPage.php:366
 msgid "Forms"
 msgstr ""
 
-#: src/Core/AdminPage.php:321
+#: src/Core/AdminPage.php:367
 msgid "Store"
 msgstr ""
 
-#: src/Core/AdminPage.php:322
+#: src/Core/AdminPage.php:368
 #: views/admin/partials/compatibility-guidance.php:16
 msgid "Compatibility"
 msgstr ""
 
-#: src/Core/AdminPage.php:407
+#: src/Core/AdminPage.php:466
 #: src/Service/Import/ReportDownload.php:39
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: src/Core/AdminPage.php:426
-#: views/admin/partials/woocommerce-settings.php:185
-#: views/admin/partials/woocommerce-settings.php:246
+#: src/Core/AdminPage.php:485
+#: views/admin/partials/woocommerce-settings.php:221
+#: views/admin/partials/woocommerce-settings.php:282
 msgid "Display"
 msgstr ""
 
-#: src/Core/AdminPage.php:427
+#: src/Core/AdminPage.php:486
 msgid "Writing"
 msgstr ""
 
-#: src/Core/AdminPage.php:428
+#: src/Core/AdminPage.php:487
 #: src/Core/ConflictDetector.php:43
 #: src/Core/ConflictDetector.php:87
 #: src/Modules/WooCommerce/WooCommerceModule.php:21
-#: src/Modules/WooCommerce/WooCommerceModule.php:64
+#: src/Modules/WooCommerce/WooCommerceModule.php:66
 #: src/Service/Import/ImportReport.php:238
-#: views/admin/partials/woocommerce-settings.php:175
+#: views/admin/partials/woocommerce-settings.php:211
 msgid "WooCommerce"
 msgstr ""
 
-#: src/Core/AdminPage.php:429
+#: src/Core/AdminPage.php:488
 msgid "Integrations"
 msgstr ""
 
-#: src/Core/AdminPage.php:430
+#: src/Core/AdminPage.php:489
 msgid "Tools"
 msgstr ""
 
@@ -141,16 +147,19 @@ msgstr ""
 #: src/Core/ConflictDetector.php:55
 #: src/Core/ConflictDetector.php:62
 #: src/Core/ConflictDetector.php:81
+#: src/Core/ConflictDetector.php:115
+#: src/Core/ConflictDetector.php:120
 #: src/Modules/DateConversion/DateConversionModule.php:20
 #: src/Service/Import/ImportReport.php:227
 #: src/Service/Import/Sources/ParsiDate/ParsiDateSettings.php:151
 #: src/Service/Import/Sources/ParsiDate/ParsiDateSettings.php:153
-#: views/admin/partials/digit-conversion-settings.php:16
+#: views/admin/partials/digit-conversion-settings.php:17
 msgid "Jalali dates"
 msgstr ""
 
 #: src/Core/ConflictDetector.php:33
 #: src/Core/ConflictDetector.php:56
+#: src/Core/ConflictDetector.php:116
 msgid "Digit conversion in content"
 msgstr ""
 
@@ -170,17 +179,19 @@ msgstr ""
 #: src/Core/ConflictDetector.php:40
 #: src/Core/ConflictDetector.php:63
 #: src/Core/ConflictDetector.php:83
+#: src/Core/ConflictDetector.php:121
 #: src/Modules/DigitConversion/DigitConversionModule.php:22
 #: src/Service/Import/ImportReport.php:230
 #: src/Service/Import/Sources/ParsiDate/ParsiDateSettings.php:191
-#: views/admin/partials/woocommerce-settings.php:186
-#: views/admin/partials/woocommerce-settings.php:247
+#: views/admin/partials/woocommerce-settings.php:222
+#: views/admin/partials/woocommerce-settings.php:283
 msgid "Persian digits"
 msgstr ""
 
 #: src/Core/ConflictDetector.php:41
 #: src/Core/ConflictDetector.php:64
 #: src/Core/ConflictDetector.php:84
+#: src/Core/ConflictDetector.php:123
 #: src/Modules/CharNormalization/CharNormalizationModule.php:20
 #: src/Service/Import/ImportReport.php:235
 #: src/Service/Import/Sources/ParsiDate/ParsiDateSettings.php:221
@@ -190,6 +201,7 @@ msgstr ""
 #: src/Core/ConflictDetector.php:42
 #: src/Core/ConflictDetector.php:65
 #: src/Core/ConflictDetector.php:85
+#: src/Core/ConflictDetector.php:122
 #: src/Modules/AdminFont/AdminFontModule.php:26
 #: src/Service/Import/ImportReport.php:236
 #: src/Service/Import/ImportReport.php:237
@@ -200,6 +212,7 @@ msgstr ""
 #: src/Core/ConflictDetector.php:44
 #: src/Core/ConflictDetector.php:66
 #: src/Core/ConflictDetector.php:86
+#: src/Core/ConflictDetector.php:124
 #: src/Modules/ZWNJEditor/ZWNJEditorModule.php:20
 msgid "Half-space key"
 msgstr ""
@@ -207,6 +220,7 @@ msgstr ""
 #: src/Core/ConflictDetector.php:45
 #: src/Core/ConflictDetector.php:67
 #: src/Core/ConflictDetector.php:88
+#: src/Core/ConflictDetector.php:125
 #: src/Modules/Utilities/UtilitiesModule.php:19
 msgid "Persian slugs"
 msgstr ""
@@ -272,95 +286,102 @@ msgid "Shipping methods: courier, Tipax and post"
 msgstr ""
 
 #: src/Core/ConflictDetector.php:104
-#: src/Modules/WooCommerce/CityField.php:193
-#: src/Service/Import/ImportReport.php:241
-#: src/Service/Import/Sources/ParsiDate/ParsiDateSettings.php:347
-#: src/Service/Import/Sources/PersianWooCommerce/PersianWooCommerceSettings.php:65
-#: src/Service/Import/Sources/Shipping/PwsSettings.php:43
-msgid "City suggestions"
+#: views/admin/partials/woocommerce-settings.php:37
+msgid "City list for Iran"
 msgstr ""
 
 #: src/Core/ConflictDetector.php:105
-#: src/Service/Import/ImportReport.php:242
-#: src/Service/Import/Sources/PersianWooCommerce/PersianWooCommerceSettings.php:54
-msgid "Provinces you ship to"
+#: views/admin/partials/woocommerce-settings.php:101
+msgid "Provinces you deliver to"
 msgstr ""
 
 #: src/Core/ConflictDetector.php:107
-msgid "Its province and city fields replace WooCommerce's, so Persian Kit's city suggestions and province list stay off while it is active."
+msgid "Its province and city fields replace WooCommerce's, so Persian Kit's city list and province limit stay off while it is active."
 msgstr ""
 
-#: src/Core/ConflictDetector.php:178
+#: src/Core/ConflictDetector.php:113
+msgid "WP-Shamsi is already handling Jalali dates and Persian numbers."
+msgstr ""
+
+#: src/Core/ConflictDetector.php:117
+msgid "Admin font styling"
+msgstr ""
+
+#: src/Core/ConflictDetector.php:127
+msgid "Turn off overlapping date, digit and font features in one of the plugins to avoid double conversion."
+msgstr ""
+
+#: src/Core/ConflictDetector.php:197
 #: views/admin/partials/compatibility-guidance.php:41
 msgid "Another Persian plugin does some of the same things. Use one plugin for each feature."
 msgstr ""
 
-#: src/Core/ConflictDetector.php:187
+#: src/Core/ConflictDetector.php:206
 #: views/admin/partials/compatibility-guidance.php:36
 #: views/admin/partials/integration-card.php:72
 #: views/admin/partials/woocommerce-tab.php:37
 msgid "Review recommended settings"
 msgstr ""
 
-#: src/Core/ConflictDetector.php:192
+#: src/Core/ConflictDetector.php:211
 #: src/Service/Import/Sources/Shipping/PwsSource.php:116
 msgid "Switch to Persian Kit"
 msgstr ""
 
-#: src/Core/ConflictDetector.php:238
+#: src/Core/ConflictDetector.php:257
 msgid "Unknown plugin"
 msgstr ""
 
 #. translators: %s: name of another plugin.
-#: src/Core/ConflictDetector.php:268
+#: src/Core/ConflictDetector.php:287
 #, php-format
 msgid "%s is already handling some of the same features."
 msgstr ""
 
-#: src/Core/ConflictDetector.php:323
+#: src/Core/ConflictDetector.php:342
 msgid "Currently on"
 msgstr ""
 
-#: src/Core/ConflictDetector.php:324
+#: src/Core/ConflictDetector.php:343
 msgid "Currently off"
 msgstr ""
 
-#: src/Core/ConflictDetector.php:368
+#: src/Core/ConflictDetector.php:387
 msgid "Turn off"
 msgstr ""
 
-#: src/Core/ConflictDetector.php:369
+#: src/Core/ConflictDetector.php:388
 msgid "Keep on"
 msgstr ""
 
-#: src/Core/ConflictDetector.php:370
+#: src/Core/ConflictDetector.php:389
 msgid "Leave off"
 msgstr ""
 
-#: src/Core/ConflictDetector.php:371
+#: src/Core/ConflictDetector.php:390
 msgid "No change needed"
 msgstr ""
 
 #. translators: %s: Persian Kit module name.
-#: src/Core/ConflictDetector.php:379
+#: src/Core/ConflictDetector.php:398
 #, php-format
 msgid "Turn off %s in Persian Kit."
 msgstr ""
 
 #. translators: %s: Persian Kit module name.
-#: src/Core/ConflictDetector.php:381
+#: src/Core/ConflictDetector.php:400
 #, php-format
 msgid "Keep %s enabled in Persian Kit."
 msgstr ""
 
 #. translators: %s: Persian Kit module name.
-#: src/Core/ConflictDetector.php:383
+#: src/Core/ConflictDetector.php:402
 #, php-format
 msgid "Leave %s off in Persian Kit."
 msgstr ""
 
 #. translators: %s: Persian Kit module name.
-#: src/Core/ConflictDetector.php:385
+#: src/Core/ConflictDetector.php:404
 #, php-format
 msgid "No change needed for %s."
 msgstr ""
@@ -526,7 +547,7 @@ msgid "Postcode"
 msgstr ""
 
 #: src/Modules/Forms/GravityFormsAddress.php:47
-#: src/Modules/WooCommerce/ProvinceLimit.php:179
+#: src/Modules/WooCommerce/ProvinceLimit.php:186
 msgid "Province"
 msgstr ""
 
@@ -563,9 +584,8 @@ msgid "Mobile number"
 msgstr ""
 
 #: src/Modules/Forms/IranianFieldTypes.php:65
-#: src/Modules/WooCommerce/NationalIdField.php:86
-#: src/Modules/WooCommerce/NationalIdField.php:114
-#: src/Modules/WooCommerce/NationalIdField.php:212
+#: src/Modules/WooCommerce/NationalIdField.php:324
+#: src/Modules/WooCommerce/NationalIdField.php:347
 msgid "National ID"
 msgstr ""
 
@@ -582,7 +602,7 @@ msgid "Enter a valid Iranian mobile number, such as 09121234567."
 msgstr ""
 
 #: src/Modules/Forms/IranianFieldTypes.php:91
-#: src/Modules/WooCommerce/CheckoutValidator.php:128
+#: src/Modules/WooCommerce/CheckoutValidator.php:155
 msgid "The national ID is not valid. Check the 10 digits on the national card."
 msgstr ""
 
@@ -622,6 +642,22 @@ msgstr ""
 
 #: src/Modules/Forms/WPFormsModule.php:24
 msgid "Iranian fields such as mobile number and national ID, and a Jalali date field, also in WPForms Lite."
+msgstr ""
+
+#: src/Modules/Forms/WPFormsModule.php:102
+msgid "Iranian Toman"
+msgstr ""
+
+#: src/Modules/Forms/WPFormsModule.php:103
+msgid "Toman"
+msgstr ""
+
+#: src/Modules/Forms/WPFormsModule.php:113
+msgid "Iranian Rial"
+msgstr ""
+
+#: src/Modules/Forms/WPFormsModule.php:114
+msgid "Rial"
 msgstr ""
 
 #: src/Modules/Multilingual/PolylangModule.php:23
@@ -668,51 +704,69 @@ msgstr ""
 msgid "Call for the price of “%s”"
 msgstr ""
 
-#: src/Modules/WooCommerce/CallForPrice.php:195
-#: views/admin/partials/woocommerce-settings.php:210
+#: src/Modules/WooCommerce/CallForPrice.php:196
+#: views/admin/partials/woocommerce-settings.php:246
 msgctxt "shown instead of an empty price"
 msgid "Call for price"
 msgstr ""
 
+#: src/Modules/WooCommerce/CheckoutValidator.php:105
+msgid "Shipping phone"
+msgstr ""
+
+#: src/Modules/WooCommerce/CheckoutValidator.php:105
+msgid "Billing phone"
+msgstr ""
+
 #. translators: %s: field label, such as "Billing phone".
-#: src/Modules/WooCommerce/CheckoutValidator.php:98
+#: src/Modules/WooCommerce/CheckoutValidator.php:110
 #, php-format
 msgid "%s is not a valid Iranian phone number."
 msgstr ""
 
-#: src/Modules/WooCommerce/CheckoutValidator.php:99
-msgid "Shipping phone"
-msgstr ""
-
-#: src/Modules/WooCommerce/CheckoutValidator.php:99
-msgid "Billing phone"
+#. translators: %s: field label, such as "Billing phone".
+#: src/Modules/WooCommerce/CheckoutValidator.php:116
+#, php-format
+msgid "%s must be a valid Iranian mobile number."
 msgstr ""
 
 #. translators: %s: field label, such as "Billing postcode".
-#: src/Modules/WooCommerce/CheckoutValidator.php:109
+#: src/Modules/WooCommerce/CheckoutValidator.php:128
 #, php-format
 msgid "%s is not a valid Iranian postcode. Postcodes have 10 digits."
 msgstr ""
 
-#: src/Modules/WooCommerce/CheckoutValidator.php:110
+#: src/Modules/WooCommerce/CheckoutValidator.php:129
 msgid "Shipping postcode"
 msgstr ""
 
-#: src/Modules/WooCommerce/CheckoutValidator.php:110
+#: src/Modules/WooCommerce/CheckoutValidator.php:129
 msgid "Billing postcode"
 msgstr ""
 
-#: src/Modules/WooCommerce/CityField.php:194
+#: src/Modules/WooCommerce/CheckoutValidator.php:154
+msgid "Enter a valid 10-digit national ID or 11-digit company legal ID."
+msgstr ""
+
+#: src/Modules/WooCommerce/CityField.php:206
+#: src/Service/Import/ImportReport.php:241
+#: src/Service/Import/Sources/ParsiDate/ParsiDateSettings.php:347
+#: src/Service/Import/Sources/PersianWooCommerce/PersianWooCommerceSettings.php:65
+#: src/Service/Import/Sources/Shipping/PwsSettings.php:43
+msgid "City suggestions"
+msgstr ""
+
+#: src/Modules/WooCommerce/CityField.php:207
 msgid "1 city suggested."
 msgstr ""
 
 #. translators: %d: the number of cities in the list.
-#: src/Modules/WooCommerce/CityField.php:196
+#: src/Modules/WooCommerce/CityField.php:209
 #, php-format
 msgid "%d cities suggested."
 msgstr ""
 
-#: src/Modules/WooCommerce/CityField.php:197
+#: src/Modules/WooCommerce/CityField.php:210
 msgid "No matching city"
 msgstr ""
 
@@ -736,16 +790,25 @@ msgstr ""
 msgid "For prices like 12.5, set the number of decimals below."
 msgstr ""
 
-#: src/Modules/WooCommerce/NationalIdField.php:87
-msgid "National ID (optional)"
-msgstr ""
-
-#: src/Modules/WooCommerce/NationalIdField.php:194
+#: src/Modules/WooCommerce/NationalIdField.php:220
+#: src/Modules/WooCommerce/NationalIdField.php:287
 msgid "National ID:"
 msgstr ""
 
+#: src/Modules/WooCommerce/NationalIdField.php:323
+msgid "National ID / Legal ID"
+msgstr ""
+
+#: src/Modules/WooCommerce/NationalIdField.php:330
+msgid "National ID / Legal ID (optional)"
+msgstr ""
+
+#: src/Modules/WooCommerce/NationalIdField.php:331
+msgid "National ID (optional)"
+msgstr ""
+
 #. translators: 1: the province field's label, 2: the provinces the store delivers to.
-#: src/Modules/WooCommerce/ProvinceLimit.php:184
+#: src/Modules/WooCommerce/ProvinceLimit.php:191
 #, php-format
 msgid "%1$s is not valid. Please enter one of the following: %2$s"
 msgstr ""
@@ -765,35 +828,35 @@ msgstr ""
 msgid "Jalali dates in the shop admin and emails, checkout fields for Iran, and thousand toman and thousand rial currencies."
 msgstr ""
 
-#: src/Modules/WooCommerce/WooCommerceModule.php:82
+#: src/Modules/WooCommerce/WooCommerceModule.php:84
 msgid "Checkout and addresses"
 msgstr ""
 
-#: src/Modules/WooCommerce/WooCommerceModule.php:83
+#: src/Modules/WooCommerce/WooCommerceModule.php:85
 msgid "What customers type at checkout, and fields for Iran."
 msgstr ""
 
-#: src/Modules/WooCommerce/WooCommerceModule.php:86
+#: src/Modules/WooCommerce/WooCommerceModule.php:88
 msgid "Prices and currency"
 msgstr ""
 
-#: src/Modules/WooCommerce/WooCommerceModule.php:90
+#: src/Modules/WooCommerce/WooCommerceModule.php:92
 msgid "Emails"
 msgstr ""
 
-#: src/Modules/WooCommerce/WooCommerceModule.php:94
+#: src/Modules/WooCommerce/WooCommerceModule.php:96
 msgid "Dates"
 msgstr ""
 
-#: src/Modules/WooCommerce/WooCommerceModule.php:95
+#: src/Modules/WooCommerce/WooCommerceModule.php:97
 msgid "Dates on orders and in emails follow Jalali dates on the Display tab."
 msgstr ""
 
-#: src/Modules/WooCommerce/WooCommerceModule.php:152
+#: src/Modules/WooCommerce/WooCommerceModule.php:156
 msgid "Settings saved. The \"Call for price\" link was cleared: type a phone number or a page address, such as /contact/."
 msgstr ""
 
-#: src/Modules/WooCommerce/WooOrderMonthFilter.php:200
+#: src/Modules/WooCommerce/WooOrderMonthFilter.php:237
 msgid "All Jalali dates"
 msgstr ""
 
@@ -807,6 +870,65 @@ msgstr ""
 
 #: src/Service/Assets/AssetManager.php:46
 msgid "The generated admin assets are missing. Build the plugin before packaging or using it from source."
+msgstr ""
+
+#: src/Service/Health/SiteHealth.php:61
+#: views/admin/partials/footer.php:39
+#: views/admin/partials/header.php:38
+msgid "Version"
+msgstr ""
+
+#: src/Service/Health/SiteHealth.php:65
+msgid "Active modules"
+msgstr ""
+
+#: src/Service/Health/SiteHealth.php:66
+#: src/Service/Health/SiteHealth.php:78
+msgid "None"
+msgstr ""
+
+#: src/Service/Health/SiteHealth.php:69
+msgid "Site timezone"
+msgstr ""
+
+#: src/Service/Health/SiteHealth.php:73
+msgid "PHP intl extension"
+msgstr ""
+
+#: src/Service/Health/SiteHealth.php:74
+msgid "Available"
+msgstr ""
+
+#: src/Service/Health/SiteHealth.php:74
+msgid "Not installed"
+msgstr ""
+
+#: src/Service/Health/SiteHealth.php:77
+msgid "Overlapping plugins"
+msgstr ""
+
+#: src/Service/Health/SiteHealth.php:93
+msgid "Persian Kit site timezone"
+msgstr ""
+
+#: src/Service/Health/SiteHealth.php:113
+msgid "Your Persian site is using UTC+0"
+msgstr ""
+
+#: src/Service/Health/SiteHealth.php:121
+msgid "Your WordPress timezone is set to UTC+0. Set it to Tehran (Asia/Tehran) or your local city so Jalali dates do not shift by a day around midnight."
+msgstr ""
+
+#: src/Service/Health/SiteHealth.php:126
+msgid "Update timezone in General Settings"
+msgstr ""
+
+#: src/Service/Health/SiteHealth.php:133
+msgid "Site timezone is configured for Jalali dates"
+msgstr ""
+
+#: src/Service/Health/SiteHealth.php:141
+msgid "Your site timezone is set, so Jalali dates match your local day boundary."
 msgstr ""
 
 #. translators: %s: plugin name, such as Parsi Date.
@@ -852,16 +974,17 @@ msgid "Reason"
 msgstr ""
 
 #: src/Service/Import/ImportReport.php:58
-#: views/admin/partials/woocommerce-settings.php:220
+#: views/admin/partials/woocommerce-settings.php:256
 msgid "Link"
 msgstr ""
 
 #: src/Service/Import/ImportReport.php:59
+#: views/admin/partials/digit-conversion-settings.php:54
 msgid "Date"
 msgstr ""
 
 #: src/Service/Import/ImportReport.php:123
-#: public/js/admin.js:4476
+#: public/js/admin.js:4483
 msgid "Done"
 msgstr ""
 
@@ -870,12 +993,12 @@ msgid "Already right"
 msgstr ""
 
 #: src/Service/Import/ImportReport.php:125
-#: public/js/admin.js:4478
+#: public/js/admin.js:4485
 msgid "Needs attention"
 msgstr ""
 
 #: src/Service/Import/ImportReport.php:126
-#: public/js/admin.js:4477
+#: public/js/admin.js:4484
 msgid "Not imported"
 msgstr ""
 
@@ -970,9 +1093,14 @@ msgstr ""
 msgid "Check what customers type at checkout"
 msgstr ""
 
+#: src/Service/Import/ImportReport.php:242
+#: src/Service/Import/Sources/PersianWooCommerce/PersianWooCommerceSettings.php:54
+msgid "Provinces you ship to"
+msgstr ""
+
 #: src/Service/Import/ImportReport.php:243
 #: src/Service/Import/Sources/PersianWooCommerce/PersianWooCommerceSettings.php:94
-#: views/admin/partials/woocommerce-settings.php:37
+#: views/admin/partials/woocommerce-settings.php:41
 msgid "Shorter checkout when nothing needs shipping"
 msgstr ""
 
@@ -982,7 +1110,7 @@ msgstr ""
 
 #: src/Service/Import/ImportReport.php:245
 #: src/Service/Import/Sources/ParsiDate/ParsiDateSettings.php:361
-#: views/admin/partials/woocommerce-settings.php:281
+#: views/admin/partials/woocommerce-settings.php:317
 msgid "Jalali dates in WooCommerce Analytics"
 msgstr ""
 
@@ -992,12 +1120,12 @@ msgid "Text instead of an empty price"
 msgstr ""
 
 #: src/Service/Import/ImportReport.php:247
-#: views/admin/partials/woocommerce-settings.php:209
+#: views/admin/partials/woocommerce-settings.php:245
 msgid "Text on the product page"
 msgstr ""
 
 #: src/Service/Import/ImportReport.php:248
-#: views/admin/partials/woocommerce-settings.php:214
+#: views/admin/partials/woocommerce-settings.php:250
 msgid "Text in the shop and other lists"
 msgstr ""
 
@@ -1008,7 +1136,7 @@ msgstr ""
 
 #: src/Service/Import/ImportReport.php:259
 #: src/Service/Import/Settings/SettingsImporter.php:260
-#: views/admin/partials/woocommerce-settings.php:43
+#: views/admin/partials/woocommerce-settings.php:47
 msgid "Off"
 msgstr ""
 
@@ -1157,7 +1285,7 @@ msgid "It is off, so the settings imported into it would do nothing."
 msgstr ""
 
 #: src/Service/Import/Settings/SettingsImporter.php:263
-#: views/admin/partials/woocommerce-settings.php:101
+#: views/admin/partials/woocommerce-settings.php:105
 msgid "All provinces"
 msgstr ""
 
@@ -1570,28 +1698,36 @@ msgstr[1] ""
 msgid "Your theme or must-use plugins call functions of %s"
 msgstr ""
 
-#: src/Service/Import/Sources/ParsiDate/ThemeCalls.php:40
+#: src/Service/Import/Sources/ParsiDate/ThemeCalls.php:41
 msgid "These calls stop the page with an error once it is inactive. Copy the code below into your theme's functions.php, or change the calls."
 msgstr ""
 
-#: src/Service/Import/Sources/ParsiDate/ThemeCalls.php:41
+#: src/Service/Import/Sources/ParsiDate/ThemeCalls.php:42
+msgid "These calls stop the page with an error once it is inactive. Update or guard them with function_exists() before deactivating."
+msgstr ""
+
+#: src/Service/Import/Sources/ParsiDate/ThemeCalls.php:43
 msgid "These calls are inside a function_exists() check: once it is inactive they print nothing."
 msgstr ""
 
-#: src/Service/Import/Sources/ParsiDate/ThemeCalls.php:44
+#: src/Service/Import/Sources/ParsiDate/ThemeCalls.php:46
 msgid "prints nothing"
 msgstr ""
 
-#: src/Service/Import/Sources/ParsiDate/ThemeCalls.php:44
+#: src/Service/Import/Sources/ParsiDate/ThemeCalls.php:46
 msgid "stops the page"
 msgstr ""
 
-#: src/Service/Import/Sources/ParsiDate/ThemeCalls.php:50
+#: src/Service/Import/Sources/ParsiDate/ThemeCalls.php:52
 msgid "Defines each function with Persian Kit's, only while nothing else defines it."
 msgstr ""
 
-#: src/Service/Import/Sources/ParsiDate/ThemeCalls.php:51
+#: src/Service/Import/Sources/ParsiDate/ThemeCalls.php:54
 msgid "I have added the code or changed these calls"
+msgstr ""
+
+#: src/Service/Import/Sources/ParsiDate/ThemeCalls.php:55
+msgid "I have reviewed and updated these calls"
 msgstr ""
 
 #: src/Service/Import/Sources/ParsiDate/ThemeScanTask.php:42
@@ -2045,8 +2181,24 @@ msgstr[1] ""
 msgid "No orders waiting for payment through it"
 msgstr ""
 
-#: views/admin/partials/admin-font-settings.php:22
+#: views/admin/partials/admin-font-settings.php:30
 msgid "Font"
+msgstr ""
+
+#: views/admin/partials/admin-font-settings.php:45
+msgid "پیش‌نمایش زنده فونت — کیت فارسی وردپرس"
+msgstr ""
+
+#: views/admin/partials/admin-font-settings.php:46
+msgid "سفارش #۱۲۴۵ در تاریخ ۲۶ آذر ۱۴۰۵ به مبلغ ۱,۴۵۰,۰۰۰ تومان ثبت شد. حروف گ چ پ ژ و نیم‌فاصله «می‌شود»."
+msgstr ""
+
+#: views/admin/partials/admin-font-settings.php:53
+msgid "Also apply on the login screen"
+msgstr ""
+
+#: views/admin/partials/admin-font-settings.php:54
+msgid "Uses the same Persian font on wp-login.php when the site is in Persian or RTL."
 msgstr ""
 
 #: views/admin/partials/char-normalization-settings.php:17
@@ -2194,25 +2346,33 @@ msgstr ""
 msgid "Only if your theme still shows Gregorian dates. It can confuse SEO, booking and form plugins."
 msgstr ""
 
-#: views/admin/partials/digit-conversion-settings.php:17
+#: views/admin/partials/digit-conversion-settings.php:18
 msgid "Post and comment counts"
 msgstr ""
 
-#: views/admin/partials/digit-conversion-settings.php:18
+#: views/admin/partials/digit-conversion-settings.php:22
 msgid "Shop prices"
 msgstr ""
 
-#: views/admin/partials/digit-conversion-settings.php:20
-#: views/admin/partials/woocommerce-settings.php:248
+#: views/admin/partials/digit-conversion-settings.php:24
+#: views/admin/partials/woocommerce-settings.php:284
 msgid "WooCommerce emails"
 msgstr ""
 
-#: views/admin/partials/digit-conversion-settings.php:21
+#: views/admin/partials/digit-conversion-settings.php:25
 msgid "Order numbers, prices, quantities and dates. Phone numbers, postcodes and links keep English digits."
 msgstr ""
 
-#: views/admin/partials/digit-conversion-settings.php:26
+#: views/admin/partials/digit-conversion-settings.php:36
 msgid "Also in:"
+msgstr ""
+
+#: views/admin/partials/digit-conversion-settings.php:58
+msgid "Counts"
+msgstr ""
+
+#: views/admin/partials/digit-conversion-settings.php:63
+msgid "Price"
 msgstr ""
 
 #: views/admin/partials/footer.php:17
@@ -2229,11 +2389,6 @@ msgstr ""
 
 #: views/admin/partials/footer.php:20
 msgid "Source on GitHub"
-msgstr ""
-
-#: views/admin/partials/footer.php:39
-#: views/admin/partials/header.php:38
-msgid "Version"
 msgstr ""
 
 #. translators: %s: a link to Eram, the team that makes Persian Kit.
@@ -2338,7 +2493,11 @@ msgstr ""
 msgid "Copied."
 msgstr ""
 
-#: views/admin/partials/switch-checklist.php:42
+#: views/admin/partials/switch-checklist.php:40
+msgid "This theme has many PHP files, so the scan stopped early. Search your theme folder for any other calls before deactivating."
+msgstr ""
+
+#: views/admin/partials/switch-checklist.php:45
 msgid "I have read this and sorted it out"
 msgstr ""
 
@@ -2367,7 +2526,7 @@ msgid "The REST API of this site did not answer, often because a security plugin
 msgstr ""
 
 #: views/admin/partials/switch-review.php:59
-#: public/js/admin.js:4353
+#: public/js/admin.js:4358
 msgid "Import"
 msgstr ""
 
@@ -2384,18 +2543,19 @@ msgid "Data"
 msgstr ""
 
 #: views/admin/partials/switch-review.php:128
-#: views/admin/partials/switch-steps.php:180
-#: views/admin/partials/tools.php:100
+#: views/admin/partials/switch-steps.php:179
+#: views/admin/partials/switch-steps.php:189
+#: views/admin/partials/tools.php:116
 msgid "Cancel"
 msgstr ""
 
 #: views/admin/partials/switch-review.php:131
-#: public/js/admin.js:4513
+#: public/js/admin.js:4520
 msgid "Continue"
 msgstr ""
 
 #: views/admin/partials/switch-steps.php:24
-#: views/admin/partials/tools.php:92
+#: views/admin/partials/tools.php:108
 msgid "I have a recent database backup"
 msgstr ""
 
@@ -2421,6 +2581,7 @@ msgid "Cancel the switch"
 msgstr ""
 
 #: views/admin/partials/switch-steps.php:84
+#: views/admin/partials/tools.php:76
 msgid "Pause"
 msgstr ""
 
@@ -2461,14 +2622,26 @@ msgid "Forget undo data"
 msgstr ""
 
 #: views/admin/partials/switch-steps.php:175
-msgid "Put back the values from before the import?"
+msgid "Delete undo data and this import report?"
 msgstr ""
 
 #: views/admin/partials/switch-steps.php:176
+msgid "This removes the report and undo log permanently and cannot be undone."
+msgstr ""
+
+#: views/admin/partials/switch-steps.php:178
+msgid "Delete permanently"
+msgstr ""
+
+#: views/admin/partials/switch-steps.php:184
+msgid "Put back the values from before the import?"
+msgstr ""
+
+#: views/admin/partials/switch-steps.php:185
 msgid "Settings and data are put back only where they still hold what the import wrote; anything changed since is kept."
 msgstr ""
 
-#: views/admin/partials/switch-steps.php:179
+#: views/admin/partials/switch-steps.php:188
 msgid "Undo now"
 msgstr ""
 
@@ -2500,31 +2673,35 @@ msgstr ""
 msgid "Fix posts…"
 msgstr ""
 
-#: views/admin/partials/tools.php:76
+#: views/admin/partials/tools.php:85
 msgid "Start over"
 msgstr ""
 
-#: views/admin/partials/tools.php:81
+#: views/admin/partials/tools.php:90
 msgid "Save your settings first. The fix uses the saved settings."
 msgstr ""
 
-#: views/admin/partials/tools.php:87
+#: views/admin/partials/tools.php:96
+msgid "Save settings now"
+msgstr ""
+
+#: views/admin/partials/tools.php:103
 msgid "This changes your posts, without revisions, and cannot be undone."
 msgstr ""
 
-#: views/admin/partials/tools.php:97
+#: views/admin/partials/tools.php:113
 msgid "Fix posts now"
 msgstr ""
 
-#: views/admin/partials/tools.php:108
+#: views/admin/partials/tools.php:124
 msgid "Posts that would change, by post type"
 msgstr ""
 
-#: views/admin/partials/tools.php:111
+#: views/admin/partials/tools.php:127
 msgid "Post type"
 msgstr ""
 
-#: views/admin/partials/tools.php:112
+#: views/admin/partials/tools.php:128
 msgid "Posts to fix"
 msgstr ""
 
@@ -2536,20 +2713,41 @@ msgstr ""
 msgid "Existing slugs are not changed."
 msgstr ""
 
-#: views/admin/partials/welcome.php:14
+#: views/admin/partials/welcome.php:31
 msgid "Welcome to Persian Kit"
 msgstr ""
 
-#: views/admin/partials/welcome.php:15
+#: views/admin/partials/welcome.php:35
+#: views/admin/partials/welcome.php:36
+msgid "Dismiss"
+msgstr ""
+
+#: views/admin/partials/welcome.php:40
 msgid "Turn each part on or off below. Your saved posts are not changed."
 msgstr ""
 
-#: views/admin/partials/welcome.php:16
-msgid "Persian digits and fixing letters on save start off."
+#: views/admin/partials/welcome.php:42
+msgid "Jalali dates: On"
 msgstr ""
 
-#: views/admin/partials/welcome.php:19
-msgid "Got it"
+#: views/admin/partials/welcome.php:43
+msgid "Search ی/ک: On"
+msgstr ""
+
+#: views/admin/partials/welcome.php:44
+msgid "Persian slugs: On"
+msgstr ""
+
+#: views/admin/partials/welcome.php:45
+msgid "Persian digits: Off"
+msgstr ""
+
+#: views/admin/partials/welcome.php:49
+msgid "Your WordPress timezone is UTC+0. Set it to Tehran (Asia/Tehran) so Jalali dates do not shift by a day around midnight."
+msgstr ""
+
+#: views/admin/partials/welcome.php:51
+msgid "General Settings"
 msgstr ""
 
 #: views/admin/partials/woocommerce-jump.php:14
@@ -2561,7 +2759,7 @@ msgid "Fix what customers type"
 msgstr ""
 
 #: views/admin/partials/woocommerce-settings.php:26
-msgid "English digits in phone numbers and postcodes, Persian ی and ک in names."
+msgid "Saves Iranian phone numbers as 09xxxxxxxxx, English digits in postcodes and coupon codes, and Persian ی and ک in names and order notes."
 msgstr ""
 
 #: views/admin/partials/woocommerce-settings.php:29
@@ -2573,123 +2771,135 @@ msgid "For addresses in Iran only."
 msgstr ""
 
 #: views/admin/partials/woocommerce-settings.php:33
-msgid "City list for Iran"
+msgid "Require a mobile number"
 msgstr ""
 
 #: views/admin/partials/woocommerce-settings.php:34
-msgid "Suggests the province's cities. Customers can still type a village."
+msgid "Rejects landlines such as 021 at checkout when phone checks are on."
 msgstr ""
 
 #: views/admin/partials/woocommerce-settings.php:38
+msgid "Suggests the province's cities. Customers can still type a village."
+msgstr ""
+
+#: views/admin/partials/woocommerce-settings.php:42
 msgid "When every item is virtual, customers give their name, country, phone and email, and the national ID when it's on."
 msgstr ""
 
-#: views/admin/partials/woocommerce-settings.php:44
+#: views/admin/partials/woocommerce-settings.php:48
 msgid "Optional"
 msgstr ""
 
-#: views/admin/partials/woocommerce-settings.php:45
+#: views/admin/partials/woocommerce-settings.php:49
 msgid "Required"
 msgstr ""
 
-#: views/admin/partials/woocommerce-settings.php:97
-msgid "Provinces you deliver to"
-msgstr ""
-
-#: views/admin/partials/woocommerce-settings.php:105
+#: views/admin/partials/woocommerce-settings.php:109
 msgid "Only these provinces"
 msgstr ""
 
-#: views/admin/partials/woocommerce-settings.php:129
+#: views/admin/partials/woocommerce-settings.php:121
+msgid "Select all"
+msgstr ""
+
+#: views/admin/partials/woocommerce-settings.php:127
+msgid "Clear all"
+msgstr ""
+
+#: views/admin/partials/woocommerce-settings.php:149
 msgid "Pick at least one province. Until then, all provinces are listed."
 msgstr ""
 
-#: views/admin/partials/woocommerce-settings.php:133
+#: views/admin/partials/woocommerce-settings.php:153
 msgid "Applies to addresses in Iran. Checkout, the cart and My Account list only these; the shop admin still lists all."
 msgstr ""
 
-#: views/admin/partials/woocommerce-settings.php:140
+#: views/admin/partials/woocommerce-settings.php:163
 msgid "National ID at checkout"
 msgstr ""
 
-#: views/admin/partials/woocommerce-settings.php:154
-msgid "Shown on the order and in emails."
+#: views/admin/partials/woocommerce-settings.php:178
+msgid "Shown and editable on the order, and shown in emails. Checked for Iranian addresses only."
+msgstr ""
+
+#: views/admin/partials/woocommerce-settings.php:189
+msgid "Also accept 11-digit company legal IDs"
 msgstr ""
 
 #. translators: %s: link to the setting, such as "WooCommerce › Settings › General › Currency".
-#: views/admin/partials/woocommerce-settings.php:172
+#: views/admin/partials/woocommerce-settings.php:208
 #, php-format
 msgid "Thousand toman and thousand rial can be picked under %s. Switching doesn't convert saved prices. Search engines get prices in rials."
 msgstr ""
 
-#: views/admin/partials/woocommerce-settings.php:176
+#: views/admin/partials/woocommerce-settings.php:212
 msgctxt "WooCommerce menu"
 msgid "Settings"
 msgstr ""
 
-#: views/admin/partials/woocommerce-settings.php:177
+#: views/admin/partials/woocommerce-settings.php:213
 msgctxt "WooCommerce settings tab"
 msgid "General"
 msgstr ""
 
-#: views/admin/partials/woocommerce-settings.php:178
+#: views/admin/partials/woocommerce-settings.php:214
 msgctxt "WooCommerce setting"
 msgid "Currency"
 msgstr ""
 
 #. translators: %s: link to the setting, such as "Display › Persian digits".
-#: views/admin/partials/woocommerce-settings.php:183
+#: views/admin/partials/woocommerce-settings.php:219
 #, php-format
 msgid "Persian digits in prices and emails are set under %s."
 msgstr ""
 
-#: views/admin/partials/woocommerce-settings.php:200
+#: views/admin/partials/woocommerce-settings.php:236
 msgid "Show a text instead of an empty price"
 msgstr ""
 
-#: views/admin/partials/woocommerce-settings.php:201
+#: views/admin/partials/woocommerce-settings.php:237
 msgid "A price of 0 means free; leave the price empty for products sold on request."
 msgstr ""
 
-#: views/admin/partials/woocommerce-settings.php:215
+#: views/admin/partials/woocommerce-settings.php:251
 msgid "Categories, related products, widgets and product blocks."
 msgstr ""
 
-#: views/admin/partials/woocommerce-settings.php:216
+#: views/admin/partials/woocommerce-settings.php:252
 msgid "Same as the product page"
 msgstr ""
 
-#: views/admin/partials/woocommerce-settings.php:221
+#: views/admin/partials/woocommerce-settings.php:257
 msgid "A phone number or a page address. The text on the product page links to it, and the shop button reads \"Call for price\" and goes there."
 msgstr ""
 
-#: views/admin/partials/woocommerce-settings.php:222
+#: views/admin/partials/woocommerce-settings.php:258
 msgid "021 1234 5678 or /contact/"
 msgstr ""
 
 #. translators: %s: link to the setting, such as "Display › Persian digits › WooCommerce emails".
-#: views/admin/partials/woocommerce-settings.php:244
+#: views/admin/partials/woocommerce-settings.php:280
 #, php-format
 msgid "Persian digits in emails are set under %s."
 msgstr ""
 
-#: views/admin/partials/woocommerce-settings.php:258
+#: views/admin/partials/woocommerce-settings.php:294
 msgid "Persian font in emails"
 msgstr ""
 
-#: views/admin/partials/woocommerce-settings.php:259
+#: views/admin/partials/woocommerce-settings.php:295
 msgid "For emails in Persian, while WooCommerce's default font is in use: Tahoma, or the phone's own Persian font."
 msgstr ""
 
-#: views/admin/partials/woocommerce-settings.php:274
+#: views/admin/partials/woocommerce-settings.php:310
 msgid "Jalali date picker in the shop admin"
 msgstr ""
 
-#: views/admin/partials/woocommerce-settings.php:275
+#: views/admin/partials/woocommerce-settings.php:311
 msgid "Order, product and coupon dates, and the month filter on the orders list."
 msgstr ""
 
-#: views/admin/partials/woocommerce-settings.php:282
+#: views/admin/partials/woocommerce-settings.php:318
 msgid "Date ranges, charts and tables in Jalali; monthly, seasonal and yearly figures cover whole Jalali months, seasons and years. CSV exports add a Jalali date column."
 msgstr ""
 
@@ -2707,22 +2917,22 @@ msgstr ""
 msgid "Unsaved changes"
 msgstr ""
 
-#: public/js/admin.js:4351
-#: public/js/admin.js:4511
+#: public/js/admin.js:4356
+#: public/js/admin.js:4518
 msgid "Review"
 msgstr ""
 
-#: public/js/admin.js:4352
+#: public/js/admin.js:4357
 msgid "Deactivate"
 msgstr ""
 
-#: public/js/admin.js:4354
-#: public/js/admin.js:4513
+#: public/js/admin.js:4359
+#: public/js/admin.js:4520
 msgid "Report"
 msgstr ""
 
 #. translators: %s: number of settings.
-#: public/js/admin.js:4384
+#: public/js/admin.js:4389
 #, js-format
 msgid "%s the same"
 msgid_plural "%s the same"
@@ -2730,7 +2940,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of settings.
-#: public/js/admin.js:4386
+#: public/js/admin.js:4391
 #, js-format
 msgid "%s close"
 msgid_plural "%s close"
@@ -2738,7 +2948,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of settings.
-#: public/js/admin.js:4388
+#: public/js/admin.js:4393
 #, js-format
 msgid "%s not yet"
 msgid_plural "%s not yet"
@@ -2746,7 +2956,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of settings.
-#: public/js/admin.js:4390
+#: public/js/admin.js:4395
 #, js-format
 msgid "%s automatic"
 msgid_plural "%s automatic"
@@ -2754,121 +2964,125 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: plugin name, such as Parsi Date.
-#: public/js/admin.js:4397
+#: public/js/admin.js:4402
 #, js-format
 msgid "Before anything changes, this shows what Persian Kit does with the settings and data of %s. Nothing has changed yet."
 msgstr ""
 
 #. translators: %s: plugin name.
-#: public/js/admin.js:4404
+#: public/js/admin.js:4409
 #, js-format
 msgid "Persian Kit imports only once %s is inactive, so the two never convert dates and digits at the same time. WordPress does not let one plugin turn another off: deactivate it on the Plugins screen, then come back here."
 msgstr ""
 
-#: public/js/admin.js:4409
+#: public/js/admin.js:4414
 msgid "Switch at a quiet time. Until the import ends, shipping zones and addresses may not match, and checkout may offer no shipping."
 msgstr ""
 
-#: public/js/admin.js:4409
+#: public/js/admin.js:4414
 msgid "Switch at a quiet time: between deactivating and the end of the import, the site runs without either plugin's settings."
 msgstr ""
 
 #. translators: %s: plugin name.
-#: public/js/admin.js:4414
+#: public/js/admin.js:4419
 #, js-format
 msgid "Deactivate %s"
 msgstr ""
 
 #. translators: %s: plugin name.
-#: public/js/admin.js:4421
+#: public/js/admin.js:4426
 #, js-format
 msgid "%s is inactive. Its settings and data can be imported now."
 msgstr ""
 
 #. translators: %s: plugin name.
-#: public/js/admin.js:4428
+#: public/js/admin.js:4433
 #, js-format
 msgid "The switch from %s is finished."
 msgstr ""
 
 #. translators: %s: percentage done.
-#: public/js/admin.js:4440
+#: public/js/admin.js:4445
 #, js-format
 msgid "Paused at %s%%."
 msgstr ""
 
 #. translators: 1: items converted, 2: all items, 3: percentage.
-#: public/js/admin.js:4446
+#: public/js/admin.js:4451
 #, js-format
 msgid "%1$s of %2$s items (%3$s%%)"
 msgstr ""
 
 #. translators: 1: items done, 2: all items.
-#: public/js/admin.js:4466
+#: public/js/admin.js:4471
 #, js-format
 msgid "%1$s of %2$s"
 msgstr ""
 
+#: public/js/admin.js:4482
+msgid "All"
+msgstr ""
+
 #. translators: 1: page number, 2: number of pages.
-#: public/js/admin.js:4487
+#: public/js/admin.js:4494
 #, js-format
 msgid "Page %1$s of %2$s"
 msgstr ""
 
 #. translators: 1: values put back, 2: values kept because they changed after the import.
-#: public/js/admin.js:4504
+#: public/js/admin.js:4511
 #, js-format
 msgid "Undone: %1$s put back, %2$s kept because they changed after the import."
 msgstr ""
 
 #. translators: %s: number of items.
-#: public/js/admin.js:4518
+#: public/js/admin.js:4525
 #, js-format
 msgid "%s item"
 msgid_plural "%s items"
 msgstr[0] ""
 msgstr[1] ""
 
-#: public/js/admin.js:4524
+#: public/js/admin.js:4531
 msgid "Already set: no change"
 msgstr ""
 
 #. translators: %s: Persian Kit's current value of a setting.
-#: public/js/admin.js:4528
+#: public/js/admin.js:4535
 #, js-format
 msgid "Now: %s"
 msgstr ""
 
 #. translators: 1: order status, 2: number of orders.
-#: public/js/admin.js:4535
+#: public/js/admin.js:4542
 #, js-format
 msgid "%1$s (%2$s orders)"
 msgstr ""
 
 #. translators: 1: number of posts checked, 2: number of posts fixed.
-#: public/js/admin.js:4921
+#: public/js/admin.js:4955
 #, js-format
 msgid "%1$s posts checked, %2$s fixed…"
 msgstr ""
 
 #. translators: 1: number of posts checked, 2: number of posts fixed.
-#: public/js/admin.js:4931
+#: public/js/admin.js:4965
 #, js-format
 msgid "Done. %1$s posts checked, %2$s fixed."
 msgstr ""
 
 #. translators: %s: number of posts checked so far.
-#: public/js/admin.js:4967
+#: public/js/admin.js:5001
 #, js-format
 msgid "Checked %s posts…"
 msgstr ""
 
-#: public/js/admin.js:4983
+#: public/js/admin.js:5017
 msgid "No posts need fixing."
 msgstr ""
 
 #. translators: 1: number of posts that would change, 2: number of posts checked.
-#: public/js/admin.js:4985
+#: public/js/admin.js:5019
 #, js-format
 msgid "%1$s post of %2$s checked would change."
 msgid_plural "%1$s posts of %2$s checked would change."

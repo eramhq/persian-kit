@@ -102,7 +102,7 @@ class ZWNJEditorModule extends AbstractModule
 
     public function enqueueBlockEditorScript(): void
     {
-        if (!$this->isBlockEditorPostScreen() || !$this->writesPersianHere()) {
+        if (!$this->isBlockEditorScreen() || !$this->writesPersianHere()) {
             return;
         }
 
@@ -130,10 +130,10 @@ class ZWNJEditorModule extends AbstractModule
             return false;
         }
 
-        return !$this->isBlockEditorPostScreen();
+        return !$this->isBlockEditorScreen();
     }
 
-    private function isBlockEditorPostScreen(): bool
+    private function isBlockEditorScreen(): bool
     {
         if (!function_exists('get_current_screen')) {
             return false;
@@ -144,6 +144,6 @@ class ZWNJEditorModule extends AbstractModule
             return false;
         }
 
-        return $screen->base === 'post' && $screen->is_block_editor();
+        return in_array($screen->base, ['post', 'site-editor', 'widgets'], true) && $screen->is_block_editor();
     }
 }

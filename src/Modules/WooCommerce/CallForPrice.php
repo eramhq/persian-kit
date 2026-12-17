@@ -229,6 +229,12 @@ class CallForPrice
             return $link;
         }
 
+        if (stripos($link, 'tel:') === 0) {
+            $phone = trim(substr($link, 4));
+
+            return self::isPhone($phone) ? $phone : '';
+        }
+
         if (!preg_match('#^(https?://|/)#i', $link)) {
             return '';
         }

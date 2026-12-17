@@ -2,6 +2,49 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0] - 2026-12-17
+
+### Libraries
+
+- Updated `eram/abzar` (`0.8.0-beta` → `0.9.0`), `eram/daynum` (`1.0.0-beta.3` → `1.0.0-beta.5`), `intl-datepicker` (`0.4.1` → `0.6.0`), `alpinejs` (`3.17.6`), and bundled font packages (`5.3.1`).
+- Resolved all dev-dependency security advisories (`symfony/filesystem`, `vite`, `moment`, `undici`, `source-map-js`).
+
+### Added
+
+- **Unified Persian Date + Time Picker & Adaptive Theme:** `Y-m-d H:i:s` fields (such as ACF Date Time Picker) now use `intl-datepicker` 0.6.0's built-in Persian time selector instead of a separate browser `<input type="time">`. Front-end pickers inherit light/dark site themes (`theme="auto"`), while WordPress admin and Analytics stay light (`theme="light"`).
+- **WooCommerce Checkout & Orders:**
+  - Valid Iranian phone numbers are stored in canonical `09xxxxxxxxx` format (`persian_kit_woocommerce_phone_format` filter supports `'e164'`), while non-Iranian numbers keep their country code.
+  - Optional **Require a mobile number** (`checkout_mobile_only`) setting to reject landlines at checkout.
+  - Optional **Also accept 11-digit company legal IDs** (`national_id_allow_legal`) for شناسه ملی on official invoices; National ID is now editable on Admin Orders, displayed on Thank You / My Account for classic orders, and indexed for order search.
+  - Coupon codes (`OFF۲۰` → `OFF20`) and order notes are normalized in classic checkout and Store API.
+  - Mobile-friendly city picker opens the province's top cities on tap when empty, supports Block Cart, and works on single-country stores without a country dropdown.
+- **Admin UX & Site Health:**
+  - Live Persian font specimen preview and optional `wp-login.php` login screen font (`admin_font.login_font`).
+  - Live Persian digits preview strip, hiding WooCommerce options when WooCommerce is inactive, plus Mini-Cart and Product block price digit support.
+  - Province **Select all / Clear all** helper with count badge, Pause button for batch normalization, `beforeunload` unsaved-changes guard, **Save settings now** button on Tools when dirty, and a refreshed Welcome card with an `×` AJAX dismiss button, module ON/OFF summary, and `UTC+0` timezone reminder.
+  - WordPress Site Health info panel and `UTC+0` timezone test for Persian sites (`SiteHealth`).
+  - **WP-Shamsi** overlap detection in `ConflictDetector`.
+- **Search, Editors, Forms & Developers:**
+  - Persian search (`ی`/`ک` and digits) now expands secondary and AJAX live search queries (`persian_kit_search_filter` opt-out filter).
+  - `Shift+Space` half-space shortcut enabled in the Site Editor and Block Widgets screens.
+  - WPForms `IRT` and `IRR` currencies, plus Persian separator/unit parsing via `persian_kit_currency_parse()` in WPForms and Forminator currency fields.
+  - New `persian_kit_currency_parse()` helper and decimal-string support in `persian_kit_number_to_words()`.
+
+### Fixed
+
+- WooCommerce order and email date display now respects the Display tab's **Jalali dates** toggle.
+- National ID checkout validation now checks Iranian addresses only instead of rejecting international buyers.
+- Contact Form 7 client-side validation now accepts Persian digits in `[tel]` and `[number]` fields, respects `[date name gregorian]` in emails, and uses per-type `maxlength`.
+- Fixed Android Persian keyboard IME composition corruption in `form-digits.js` and touch scrolling / stuck-open behavior in `woocommerce-city-select.js`.
+- Fixed Gravity Forms legacy `.datepicker` class detection, Forminator `data-past-dates="disable"` when default value is empty and plain-text email subject escaping, Call for Price `tel:` URL sanitization, and `ProvinceLimit::fillSingleProvince()` with stale foreign state codes.
+- Fixed Tools batch normalizer REST 404 when `char_normalization` is off, dot-key conflict advice on the WooCommerce tab, Migration Wizard Deactivate `saveChoices()` race condition, missing **All** report filter chip, missing confirmation on **Forget undo data**, hardcoded `←` arrows in LTR admin, Copy HTTP fallback, and `ThemeCalls` copy/truncation warning.
+
+### Performance
+
+- Optimized `JalaliFormatter` with Daynum's `weekDay()`/`hour()`, O(1) native token map, and lazy `dayOfYear()` / `CalendarNames::current()`.
+- Trimmed inline checkout city JSON to `allowed_states` when province limits are configured.
+- Stopped loading `date-field.js`'s DOM observer on WooCommerce Analytics (`DatePicker::enqueuePicker()`), scoped `woocommerce-date-fields.js`'s observer, cached HPOS oldest order timestamp in `WooOrderMonthFilter`, and cached saved customer lookups in `ShortCheckout`.
+
 ## [1.0.4] - 2026-12-09
 
 ### Changed

@@ -38,8 +38,8 @@ class WooAnalyticsDates
         }
 
         JalaliScript::register();
-        // The calendar for custom ranges, and its locale.
-        DatePicker::enqueue();
+        // The calendar component for custom ranges and its locale, without date-field.js's DOM observer.
+        DatePicker::enqueuePicker();
         wp_enqueue_style(
             self::HANDLE,
             PERSIAN_KIT_URL . 'public/css/woocommerce-analytics-dates.css',

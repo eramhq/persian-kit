@@ -62,7 +62,7 @@ final class DatePicker
         );
 
         wp_add_inline_script(
-            self::FIELD,
+            self::SCRIPT,
             'window.persianKitDateField = ' . wp_json_encode([
                 'locale' => self::locale(),
                 'labels' => [
@@ -85,6 +85,18 @@ final class DatePicker
         self::register();
 
         wp_enqueue_script(self::FIELD);
+        wp_enqueue_style(self::FIELD);
+    }
+
+    /**
+     * Loads only the <intl-datepicker> component and styles without the
+     * form-field MutationObserver script (used by WooCommerce Analytics).
+     */
+    public static function enqueuePicker(): void
+    {
+        self::register();
+
+        wp_enqueue_script(self::SCRIPT);
         wp_enqueue_style(self::FIELD);
     }
 

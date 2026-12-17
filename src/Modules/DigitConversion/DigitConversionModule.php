@@ -115,13 +115,26 @@ class DigitConversionModule extends AbstractModule
 
             if ($this->allows('woocommerce_block_prices')) {
                 add_action('wp_enqueue_scripts', [$this, 'enqueueBlockPriceScript']);
+                add_filter('render_block', [$this, 'enqueueBlockPriceScriptForBlock'], 10, 2);
             }
         }
     }
 
+    private const PRICE_BLOCKS = [
+        'woocommerce/cart'               => true,
+        'woocommerce/checkout'           => true,
+        'woocommerce/mini-cart'          => true,
+        'woocommerce/mini-cart-contents' => true,
+        'woocommerce/product-price'      => true,
+        'woocommerce/all-products'       => true,
+        'woocommerce/product-collection' => true,
+        'woocommerce/price-filter'       => true,
+    ];
+
     /**
      * The cart and checkout blocks format prices in the browser, so a script
-     * converts their digits. Loaded on the cart and checkout pages only.
+     * converts their digits. Loaded on the cart and checkout pages, or on any
+     * page rendering WooCommerce Mini-Cart / Product price blocks.
      */
     public function enqueueBlockPriceScript(): void
     {
@@ -133,6 +146,27 @@ class DigitConversionModule extends AbstractModule
             return;
         }
 
+        $this->doEnqueueBlockPriceScript();
+    }
+
+    /**
+     * Loads the block-price digit script when Mini-Cart or Product blocks render
+     * outside the cart/checkout pages (such as in the site header or shop grid).
+     *
+     * @param array<string, mixed> $block
+     */
+    public function enqueueBlockPriceScriptForBlock(string $content, array $block): string
+    {
+        $name = $block['blockName'] ?? '';
+        if (is_string($name) && isset(self::PRICE_BLOCKS[$name]) && ContentLanguage::displaysPersian()) {
+            $this->doEnqueueBlockPriceScript();
+        }
+
+        return $content;
+    }
+
+    private function doEnqueueBlockPriceScript(): void
+    {
         wp_enqueue_script(
             'persian-kit-woocommerce-block-prices',
             PERSIAN_KIT_URL . 'public/js/woocommerce-block-prices.js',

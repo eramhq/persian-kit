@@ -39,6 +39,16 @@ export default function settingsTabs() {
                 };
                 form.addEventListener('change', markDirty);
                 form.addEventListener('input', markDirty);
+                form.addEventListener('submit', () => {
+                    this.dirty = false;
+                });
+
+                window.addEventListener('beforeunload', (event) => {
+                    if (this.dirty) {
+                        event.preventDefault();
+                        event.returnValue = '';
+                    }
+                });
             }
         },
 

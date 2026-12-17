@@ -12,6 +12,7 @@ use PersianKit\Core\ConflictDetector;
 use PersianKit\Core\CoreServiceProvider;
 use PersianKit\Core\SettingsRegistrar;
 use PersianKit\Service\Assets\AssetManager;
+use PersianKit\Service\Health\SiteHealth;
 use PersianKit\Service\Import\PluginsScreenNotice;
 use PersianKit\Service\Import\ReportDownload;
 use PHPUnit\Framework\TestCase;
@@ -42,7 +43,7 @@ class CoreServiceProviderTest extends TestCase
         Functions\when('is_admin')->justReturn(true);
 
         $this->assertSame(
-            [ConflictDetector::class, ReportDownload::class, PluginsScreenNotice::class, SettingsRegistrar::class, AssetManager::class, AdminPage::class],
+            [ConflictDetector::class, ReportDownload::class, PluginsScreenNotice::class, SettingsRegistrar::class, AssetManager::class, AdminPage::class, SiteHealth::class],
             $this->bootAndListFetched()
         );
     }
@@ -99,6 +100,7 @@ class CoreServiceProviderTest extends TestCase
                 ConflictDetector::class => Mockery::mock(ConflictDetector::class)->shouldReceive('registerNotice')->once()->getMock(),
                 SettingsRegistrar::class => Mockery::mock(SettingsRegistrar::class)->shouldReceive('register')->once()->getMock(),
                 AdminPage::class        => Mockery::mock(AdminPage::class)->shouldReceive('register')->once()->getMock(),
+                SiteHealth::class       => Mockery::mock(SiteHealth::class)->shouldReceive('register')->once()->getMock(),
                 AssetManager::class     => Mockery::mock(AssetManager::class),
                 ReportDownload::class   => Mockery::mock(ReportDownload::class)->shouldReceive('register')->once()->getMock(),
                 PluginsScreenNotice::class => Mockery::mock(PluginsScreenNotice::class)->shouldReceive('register')->once()->getMock(),

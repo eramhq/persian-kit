@@ -6,6 +6,7 @@ use PersianKit\Container\ServiceContainer;
 use PersianKit\Container\ServiceProvider;
 use PersianKit\Contracts\ModuleInterface;
 use PersianKit\Service\Assets\AssetManager;
+use PersianKit\Service\Health\SiteHealth;
 use PersianKit\Service\Import\ImportReview;
 use PersianKit\Service\Import\ImportServices;
 use PersianKit\Service\Language\ContentLanguage;
@@ -55,6 +56,13 @@ class CoreServiceProvider implements ServiceProvider
             return new SettingsRegistrar($modules);
         });
 
+        $container->register(SiteHealth::class, function (ServiceContainer $c) {
+            return new SiteHealth(
+                $c->get(SettingsManager::class),
+                $c->get(ConflictDetector::class)
+            );
+        });
+
         $container->register(AdminPage::class, function (ServiceContainer $c) use ($modules) {
             return new AdminPage(
                 $c->get(SettingsManager::class),
@@ -80,6 +88,7 @@ class CoreServiceProvider implements ServiceProvider
         if (is_admin()) {
             $container->get(AssetManager::class);
             $container->get(AdminPage::class)->register();
+            $container->get(SiteHealth::class)->register();
         }
 
         // Follows the language on WPML and Polylang sites, before the modules

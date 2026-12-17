@@ -36,8 +36,20 @@ class SearchFilter
     public function filterSearch(string $search, \WP_Query $query): string
     {
         // Media library searches also match file names through a join this
-        // filter cannot see, so they keep core's clause.
-        if ($search === '' || !$query->is_search() || !$query->is_main_query() || str_contains($search, 'sq1.meta_value')) {
+        // filter cannot see, so they keep core's clause. Secondary and AJAX
+        // search queries (such as live product search widgets) are included.
+        if ($search === '' || !$query->is_search() || str_contains($search, 'sq1.meta_value')) {
+            return $search;
+        }
+
+        /**
+         * Whether Persian Kit expands a search query's LIKE clauses to match
+         * both Persian and Arabic letters and Persian and English digits.
+         *
+         * @param bool      $expand
+         * @param \WP_Query $query
+         */
+        if (!apply_filters('persian_kit_search_filter', true, $query)) {
             return $search;
         }
 

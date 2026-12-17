@@ -18,6 +18,7 @@ class WooAdminDateFieldsTest extends TestCase
         Functions\when('wp_json_encode')->alias('json_encode');
         Functions\when('__')->returnArg();
         Functions\when('determine_locale')->justReturn('fa_IR');
+        Functions\when('is_admin')->justReturn(true);
         Functions\when('wp_register_style')->justReturn(true);
         Functions\when('wp_enqueue_style')->justReturn(true);
 

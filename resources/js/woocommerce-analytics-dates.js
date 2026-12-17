@@ -831,6 +831,7 @@
             picker.setAttribute('labels', pickerLabels);
         }
         picker.setAttribute('numerals', 'latn');
+        picker.setAttribute('theme', 'light');
         picker.setAttribute('first-day-of-week', String(startOfWeek));
         if (value) {
             picker.setAttribute('value', value);

@@ -97,4 +97,15 @@ class CharNormalizationModule extends AbstractModule
             $container->get(NormalizationRestController::class)->registerRoutes();
         });
     }
+
+    /**
+     * Keep the Tools batch-normalizer REST routes registered even while the
+     * module is off (e.g. alongside WP-Parsidate), so the Tools tab never 404s.
+     */
+    public function bootDisabled(ServiceContainer $container): void
+    {
+        add_action('rest_api_init', function () use ($container) {
+            $container->get(NormalizationRestController::class)->registerRoutes();
+        });
+    }
 }

@@ -51,6 +51,7 @@ Location: Display / Admin font. `admin_font`
 | --- | --- | --- |
 | `enabled` | Admin font | `true` |
 | `font` | Font | `"vazirmatn"` |
+| `login_font` | Also apply on the login screen | `true` |
 ## Half-space key
 
 Location: Writing / Half-space key. `zwnj_editor`
@@ -69,7 +70,9 @@ Requires active: WooCommerce 9.9+.
 | `enabled` | WooCommerce | `true` |
 | `checkout_normalize` | Fix what customers type | `true` |
 | `checkout_validate` | Check phone numbers and postcodes | `true` |
+| `checkout_mobile_only` | Require a mobile number | `false` |
 | `national_id` | National ID | `"off"` |
+| `national_id_allow_legal` | Also accept 11-digit company legal IDs | `false` |
 | `city_select` | City list for Iran | `false` |
 | `allowed_states` | Provinces you deliver to | `[]` |
 | `short_checkout` | Shorter checkout when nothing needs shipping | `false` |

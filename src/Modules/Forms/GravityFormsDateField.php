@@ -333,7 +333,11 @@ class GravityFormsDateField
         $processor = new \WP_HTML_Tag_Processor($content);
         $found = false;
 
-        while ($processor->next_tag(['tag_name' => 'input', 'class_name' => 'gform-datepicker'])) {
+        while ($processor->next_tag(['tag_name' => 'input'])) {
+            if (!$processor->has_class('gform-datepicker') && !$processor->has_class('datepicker')) {
+                continue;
+            }
+
             foreach (self::PICKER_CLASSES as $class) {
                 $processor->remove_class($class);
             }

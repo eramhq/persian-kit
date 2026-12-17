@@ -85,7 +85,7 @@ class DatePickerTest extends TestCase
 
         $this->assertCount(1, $this->inline);
         [$handle, $code, $position] = $this->inline[0];
-        $this->assertSame('persian-kit-date-field', $handle);
+        $this->assertSame('persian-kit-datepicker', $handle);
         $this->assertSame('before', $position);
         $this->assertSame('window.persianKitDateField = {"locale":"fa-IR","labels":{"time":"Time"}};', $code);
     }

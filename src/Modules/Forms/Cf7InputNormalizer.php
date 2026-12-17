@@ -33,6 +33,25 @@ class Cf7InputNormalizer
             add_filter("wpcf7_posted_data_{$type}", [$this, 'normalizePostedValue'], 10, 3);
             add_filter("wpcf7_posted_data_{$type}*", [$this, 'normalizePostedValue'], 10, 3);
         }
+
+        add_action('wpcf7_enqueue_scripts', [$this, 'enqueueDigitsScript']);
+    }
+
+    /**
+     * Converts Persian/Arabic digits to English as people type so CF7's
+     * browser-side SWV checks accept [tel] and [number] inputs.
+     */
+    public function enqueueDigitsScript(): void
+    {
+        wp_register_script(FormDigitsScript::SCRIPT, PERSIAN_KIT_URL . 'public/js/form-digits.js', [], PERSIAN_KIT_VERSION, true);
+        wp_enqueue_script(FormDigitsScript::SCRIPT);
+        wp_add_inline_script(
+            FormDigitsScript::SCRIPT,
+            'window.PersianKitFormDigits && window.PersianKitFormDigits.watch(' . wp_json_encode(
+                '.wpcf7-form input[type="tel"], .wpcf7-form input[type="number"], .wpcf7-form input.wpcf7-mobile_ir, .wpcf7-form input.wpcf7-national_id, .wpcf7-form input.wpcf7-postcode_ir, .wpcf7-form input.wpcf7-card_ir, .wpcf7-form input.wpcf7-iban_ir'
+            ) . ');',
+            'after'
+        );
     }
 
     /**
