@@ -29,7 +29,7 @@ class CheckoutInputNormalizerTest extends TestCase
 
         $this->assertNotFalse(has_filter('woocommerce_checkout_posted_data', [$normalizer, 'normalizePostedData']));
         $this->assertNotFalse(has_filter('rest_pre_dispatch', [$normalizer, 'normalizeStoreApiRequest']));
-        $this->assertNotFalse(has_filter('woocommerce_process_myaccount_field_billing_phone', [$normalizer, 'normalizeDigits']));
+        $this->assertNotFalse(has_filter('woocommerce_process_myaccount_field_billing_phone', [$normalizer, 'normalizePhone']));
         $this->assertNotFalse(has_filter('woocommerce_process_myaccount_field_shipping_postcode', [$normalizer, 'normalizePostcode']));
         $this->assertNotFalse(has_filter('woocommerce_process_myaccount_field_billing_address_1', [$normalizer, 'normalizeText']));
     }
@@ -58,13 +58,13 @@ class CheckoutInputNormalizerTest extends TestCase
         $this->assertSame('خیابان ولی‌عصر، پلاک ۱۲', $data['billing_address_1'], 'digits in the street address stay Persian');
         $this->assertSame('واحد ۳', $data['billing_address_2']);
         $this->assertSame('کرج', $data['billing_city']);
-        $this->assertSame('0912 345 6789', $data['billing_phone'], 'phone keeps its spacing');
+        $this->assertSame('09123456789', $data['billing_phone'], 'Iranian phone is normalized to local format');
         $this->assertSame('1234567890', $data['billing_postcode']);
         $this->assertSame('02188887777', $data['shipping_phone']);
         $this->assertSame('1234567890', $data['shipping_postcode']);
         $this->assertSame('ali@example.com', $data['billing_email']);
         $this->assertSame('IR', $data['billing_country']);
-        $this->assertSame('لطفا زنگ نزنيد ۱۲', $data['order_comments'], 'fields it does not know are left alone');
+        $this->assertSame('لطفا زنگ نزنید ۱۲', $data['order_comments'], 'order notes get Persian ی and ک');
     }
 
     public function test_store_api_addresses_are_fixed_before_woocommerce_validates_them(): void

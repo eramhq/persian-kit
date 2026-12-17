@@ -76,7 +76,7 @@ $seenNonce = $args['seenNonce'] ?? '';
                     continue;
                 }
                 ?>
-                <div id="persian-kit-panel-<?php echo esc_attr($tab); ?>" class="persian-kit-panel" role="tabpanel" aria-labelledby="persian-kit-tab-<?php echo esc_attr($tab); ?>"<?php echo $tab === $activeTab ? '' : ' hidden'; ?>>
+                <div id="persian-kit-panel-<?php echo esc_attr($tab); ?>" class="persian-kit-panel" role="tabpanel" tabindex="0" aria-labelledby="persian-kit-tab-<?php echo esc_attr($tab); ?>"<?php echo $tab === $activeTab ? '' : ' hidden'; ?>>
                     <?php if ($tab === 'woocommerce') : ?>
                         <?php
                         foreach ($groups['woocommerce'] ?? [] as $moduleKey) {
@@ -105,14 +105,14 @@ $seenNonce = $args['seenNonce'] ?? '';
 
             <div class="persian-kit-savebar"<?php echo $activeTab === 'tools' ? ' hidden' : ''; ?>>
                 <?php submit_button(__('Save changes', 'persian-kit'), 'primary', 'submit', false); ?>
-                <span class="persian-kit-savebar__status" x-show="dirty" x-cloak>
+                <span class="persian-kit-savebar__status" role="status" aria-live="polite" x-show="dirty" x-cloak>
                     <?php esc_html_e('Unsaved changes', 'persian-kit'); ?>
                 </span>
             </div>
         </form>
 
         <?php // Outside the settings form: the fix tool's inputs are not settings. ?>
-        <div id="persian-kit-panel-tools" class="persian-kit-panel" role="tabpanel" aria-labelledby="persian-kit-tab-tools"<?php echo $activeTab === 'tools' ? '' : ' hidden'; ?>>
+        <div id="persian-kit-panel-tools" class="persian-kit-panel" role="tabpanel" tabindex="0" aria-labelledby="persian-kit-tab-tools"<?php echo $activeTab === 'tools' ? '' : ' hidden'; ?>>
             <?php \PersianKit\Components\View::load('admin/partials/tools', $args['tools'] ?? []); ?>
         </div>
 

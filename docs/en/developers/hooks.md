@@ -138,6 +138,18 @@ Installed-font CSS stack; values with ; { } < > are rejected.
 
 False keeps this formatted ACF value Gregorian.
 
+## persian_kit_search_filter
+
+`filter` — `bool $expand, WP_Query $query`
+
+Whether Persian Kit expands a search query's `LIKE` clauses to match both Persian/Arabic letters (`ی`/`ک` and `ي`/`ك`) and Persian/English digits. Applies to main and secondary/AJAX search queries.
+
+## persian_kit_woocommerce_phone_format
+
+`filter` — `string $format, string $ascii`
+
+Stored format for valid Iranian phone numbers at checkout: `'local'` (`09xxxxxxxxx`, default for Iranian gateway/SMS compatibility) or `'e164'` (`+989xxxxxxxxx`).
+
 ## persian_kit_conflict_policies
 
 `filter` — `array $policies`

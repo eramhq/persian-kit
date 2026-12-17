@@ -36,7 +36,7 @@ class AdminFontModule extends AbstractModule
      */
     public static function defaults(): array
     {
-        return ['enabled' => true, 'font' => 'vazirmatn'];
+        return ['enabled' => true, 'font' => 'vazirmatn', 'login_font' => true];
     }
 
     public function register(ServiceContainer $container): void
@@ -46,6 +46,9 @@ class AdminFontModule extends AbstractModule
     public function boot(ServiceContainer $container): void
     {
         add_action('admin_enqueue_scripts', [$this, 'enqueueFont']);
+        if ($this->setting('login_font')) {
+            add_action('login_enqueue_scripts', [$this, 'enqueueLoginFont']);
+        }
     }
 
     public function settingsView(): ?string
@@ -62,8 +65,9 @@ class AdminFontModule extends AbstractModule
         $font = is_string($values['font'] ?? null) ? strtolower(trim($values['font'])) : '';
 
         return [
-            'enabled' => !empty($values['enabled']),
-            'font'    => isset(self::FONTS[$font]) ? $font : 'vazirmatn',
+            'enabled'    => !empty($values['enabled']),
+            'font'       => isset(self::FONTS[$font]) ? $font : 'vazirmatn',
+            'login_font' => !empty($values['login_font']),
         ];
     }
 
@@ -73,6 +77,20 @@ class AdminFontModule extends AbstractModule
             return;
         }
 
+        $this->enqueueFontStylesheet();
+    }
+
+    public function enqueueLoginFont(): void
+    {
+        if (!$this->isPersianOrRtlLogin()) {
+            return;
+        }
+
+        $this->enqueueFontStylesheet();
+    }
+
+    private function enqueueFontStylesheet(): void
+    {
         wp_enqueue_style(
             'persian-kit-admin-font',
             PERSIAN_KIT_URL . 'public/css/admin-font.css',
@@ -96,6 +114,13 @@ class AdminFontModule extends AbstractModule
     private function isPersianOrRtlAdmin(): bool
     {
         $locale = get_user_locale();
+
+        return $locale === 'fa' || str_starts_with($locale, 'fa_') || is_rtl();
+    }
+
+    private function isPersianOrRtlLogin(): bool
+    {
+        $locale = function_exists('determine_locale') ? determine_locale() : get_locale();
 
         return $locale === 'fa' || str_starts_with($locale, 'fa_') || is_rtl();
     }

@@ -2859,3 +2859,164 @@ msgstr "صفحه افزونه"
 #, php-format
 msgid "Made for Persian WordPress by %s. Free and open source."
 msgstr "ساخته‌شده برای وردپرس فارسی توسط %s. رایگان و متن‌باز."
+
+#: views/admin/partials/admin-font-settings.php
+msgid "Also apply on the login screen"
+msgstr "اعمال روی صفحه ورود"
+
+#: views/admin/partials/woocommerce-settings.php
+msgid "Require a mobile number"
+msgstr "الزام به شماره موبایل"
+
+#: views/admin/partials/woocommerce-settings.php
+msgid "Also accept 11-digit company legal IDs"
+msgstr "پذیرش شناسه ملی ۱۱ رقمی شرکت‌ها"
+
+#: views/admin/partials/welcome.php
+msgid "Dismiss"
+msgstr "بستن"
+
+#: views/admin/partials/welcome.php
+msgid "Jalali dates: On"
+msgstr "تاریخ شمسی: روشن"
+
+#: views/admin/partials/welcome.php
+msgid "Search ی/ک: On"
+msgstr "جستجوی ی/ک: روشن"
+
+#: views/admin/partials/welcome.php
+msgid "Persian slugs: On"
+msgstr "نامک فارسی: روشن"
+
+#: views/admin/partials/welcome.php
+msgid "Persian digits: Off"
+msgstr "اعداد فارسی: خاموش"
+
+#: views/admin/partials/welcome.php
+msgid "Your WordPress timezone is UTC+0. Set it to Tehran (Asia/Tehran) so Jalali dates do not shift by a day around midnight."
+msgstr "منطقه زمانی وردپرس روی UTC+0 است. آن را روی تهران (Asia/Tehran) بگذارید تا تاریخ شمسی در نیمه‌شب یک روز جابه‌جا نشود."
+
+#: views/admin/partials/welcome.php
+msgid "General Settings"
+msgstr "تنظیمات همگانی"
+
+#: views/admin/partials/admin-font-settings.php
+msgid "Uses the same Persian font on wp-login.php when the site is in Persian or RTL."
+msgstr "هنگام فارسی یا راست‌به‌چپ بودن سایت، همین فونت فارسی را روی صفحه ورود (wp-login.php) اعمال می‌کند."
+
+#: views/admin/partials/digit-conversion-settings.php
+msgid "Counts"
+msgstr "شمارنده"
+
+#: views/admin/partials/digit-conversion-settings.php
+msgid "Price"
+msgstr "قیمت"
+
+#: views/admin/partials/woocommerce-settings.php
+msgid "Saves Iranian phone numbers as 09xxxxxxxxx, English digits in postcodes and coupon codes, and Persian ی and ک in names and order notes."
+msgstr "شماره تلفن‌های ایران را به شکل 09xxxxxxxxx، کد پستی و کد تخفیف را با اعداد انگلیسی و نام‌ها و یادداشت سفارش را با ی و ک فارسی ذخیره می‌کند."
+
+#: views/admin/partials/woocommerce-settings.php
+msgid "Rejects landlines such as 021 at checkout when phone checks are on."
+msgstr "در صورت روشن بودن بررسی تلفن، شماره‌های ثابت مانند 021 را در صفحه پرداخت رد می‌کند."
+
+#: views/admin/partials/woocommerce-settings.php
+msgid "Select all"
+msgstr "انتخاب همه"
+
+#: views/admin/partials/woocommerce-settings.php
+msgid "Clear all"
+msgstr "پاک کردن همه"
+
+#: views/admin/partials/woocommerce-settings.php
+msgid "Shown and editable on the order, and shown in emails. Checked for Iranian addresses only."
+msgstr "در صفحه سفارش نمایش داده و ویرایش می‌شود و در ایمیل‌ها می‌آید. فقط برای آدرس‌های ایران بررسی می‌شود."
+
+#: views/admin/partials/tools.php
+msgid "Save settings now"
+msgstr "ذخیره تنظیمات"
+
+#: views/admin/partials/switch-steps.php
+msgid "Delete undo data and this import report?"
+msgstr "داده‌های بازگردانی و این گزارش انتقال حذف شوند؟"
+
+#: views/admin/partials/switch-steps.php
+msgid "This removes the report and undo log permanently and cannot be undone."
+msgstr "این کار گزارش و سابقه بازگردانی را برای همیشه پاک می‌کند و قابل برگشت نیست."
+
+#: views/admin/partials/switch-steps.php
+msgid "Delete permanently"
+msgstr "حذف همیشگی"
+
+#: views/admin/partials/switch-checklist.php
+msgid "This theme has many PHP files, so the scan stopped early. Search your theme folder for any other calls before deactivating."
+msgstr "این پوسته فایل‌های PHP زیادی دارد و اسکن زودتر متوقف شد. پیش از غیرفعال کردن، پوشه پوسته را برای فراخوانی‌های دیگر بررسی کنید."
+
+#: public/js/admin.js
+msgid "All"
+msgstr "همه"
+
+#: src/Modules/WooCommerce/CheckoutValidator.php
+#, php-format
+msgid "%s must be a valid Iranian mobile number."
+msgstr "%s باید یک شماره موبایل معتبر ایران باشد."
+
+#: src/Modules/WooCommerce/CheckoutValidator.php
+msgid "Enter a valid 10-digit national ID or 11-digit company legal ID."
+msgstr "کد ملی ۱۰ رقمی یا شناسه ملی ۱۱ رقمی معتبر وارد کنید."
+
+#: src/Modules/WooCommerce/NationalIdField.php
+msgid "National ID / Legal ID"
+msgstr "کد ملی / شناسه ملی"
+
+#: src/Modules/WooCommerce/NationalIdField.php
+msgid "National ID / Legal ID (optional)"
+msgstr "کد ملی / شناسه ملی (اختیاری)"
+
+#: src/Service/Health/SiteHealth.php
+msgid "Active modules"
+msgstr "بخش‌های فعال"
+
+#: src/Service/Health/SiteHealth.php
+msgid "Site timezone"
+msgstr "منطقه زمانی سایت"
+
+#: src/Service/Health/SiteHealth.php
+msgid "PHP intl extension"
+msgstr "افزونه intl در PHP"
+
+#: src/Service/Health/SiteHealth.php
+msgid "Available"
+msgstr "در دسترس"
+
+#: src/Service/Health/SiteHealth.php
+msgid "Not installed"
+msgstr "نصب نیست"
+
+#: src/Service/Health/SiteHealth.php
+msgid "Overlapping plugins"
+msgstr "افزونه‌های هم‌پوشان"
+
+#: src/Service/Health/SiteHealth.php
+msgid "Persian Kit site timezone"
+msgstr "منطقه زمانی سایت برای کیت فارسی"
+
+#: src/Service/Health/SiteHealth.php
+msgid "Your Persian site is using UTC+0"
+msgstr "سایت فارسی شما از منطقه زمانی UTC+0 استفاده می‌کند"
+
+#: src/Service/Health/SiteHealth.php
+msgid "Your WordPress timezone is set to UTC+0. Set it to Tehran (Asia/Tehran) or your local city so Jalali dates do not shift by a day around midnight."
+msgstr "منطقه زمانی وردپرس روی UTC+0 تنظیم شده است. آن را روی تهران (Asia/Tehran) یا شهر خود بگذارید تا تاریخ شمسی در نیمه‌شب یک روز جابه‌جا نشود."
+
+#: src/Service/Health/SiteHealth.php
+msgid "Update timezone in General Settings"
+msgstr "تنظیم منطقه زمانی در تنظیمات همگانی"
+
+#: src/Service/Health/SiteHealth.php
+msgid "Site timezone is configured for Jalali dates"
+msgstr "منطقه زمانی سایت برای تاریخ شمسی تنظیم شده است"
+
+#: src/Service/Health/SiteHealth.php
+msgid "Your site timezone is set, so Jalali dates match your local day boundary."
+msgstr "منطقه زمانی سایت تنظیم شده است و تاریخ شمسی با تغییر روز محلی هماهنگ است."

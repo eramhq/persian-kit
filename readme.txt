@@ -4,7 +4,7 @@ Tags: persian, farsi, jalali, shamsi, woocommerce
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.4
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -324,6 +324,19 @@ Theme code that calls Parsi Date's functions needs the code the switch gives you
 8. Switching from Parsi Date: each of its settings next to Persian Kit's, before anything changes.
 
 == Changelog ==
+
+= 1.1.0 =
+* Updated bundled libraries: `eram/abzar` 0.9.0, `eram/daynum` 1.0.0-beta.5, `intl-datepicker` 0.6.0, Alpine.js 3.17.6 and updated bundled Persian fonts.
+* New: ACF Date Time Picker and `Y-m-d H:i:s` fields now use `intl-datepicker` 0.6.0's built-in Persian time selector, and front-end pickers automatically adapt to light and dark themes (`theme="auto"`).
+* New: WooCommerce checkout saves valid Iranian phone numbers in canonical `09xxxxxxxxx` format (`persian_kit_woocommerce_phone_format` filter supports `e164`), normalizes coupon codes and order notes, and adds an optional "Require a mobile number" setting.
+* New: WooCommerce National ID checks apply to Iranian addresses only, can optionally accept 11-digit company legal IDs (شناسه ملی), can be edited on Admin Orders, show on Thank You / My Account classic orders, and are searchable in Orders.
+* New: Mobile-friendly city picker opens top cities on tap when empty, supports smooth touch scrolling, supports the Block Cart, and trims inline city data to the selected delivery provinces.
+* New: Admin font also applies on the WordPress login screen (`wp-login.php`, optional) with a live font specimen preview; Persian digits settings gain a live preview and Mini-Cart / Product block support.
+* New: Persian search (`ی`/`ک` and digits) now also covers secondary and AJAX live search queries; `Shift+Space` half-space works in the Site Editor and Block Widgets.
+* New: WordPress Site Health diagnostics panel and UTC+0 timezone warning for Persian sites, plus a refreshed Welcome banner with an `×` AJAX dismiss button and timezone reminder.
+* New: `persian_kit_currency_parse()` helper, decimal-string support in `persian_kit_number_to_words()`, WPForms `IRT`/`IRR` currencies, and WP-Shamsi conflict detection.
+* Fixed: WooCommerce order and email dates now respect the Display tab's Jalali dates switch, CF7 client-side validation accepts Persian digits in `[tel]` and `[number]` fields and respects `[date name gregorian]` in emails, Android IME composition in form digit inputs, legacy Gravity Forms `.datepicker` fields, Forminator `data-past-dates="disable"` with empty default, Call for Price `tel:` links, Tools batch normalizer 404 when Persian `ی`/`ک` is off, dot-key conflict advice on the WooCommerce tab, and Migration Wizard Deactivate race condition, Report "All" filter, Undo/Forget confirmation, and LTR arrows.
+* Faster: `JalaliFormatter` uses Daynum's `weekDay()`/`hour()` and lazy lookups, WooCommerce Analytics drops the unused `date-field.js` observer, and the HPOS order month filter caches the oldest order timestamp.
 
 = 1.0.4 =
 * Tested with WordPress 7.2.

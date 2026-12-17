@@ -152,7 +152,8 @@
 
     /** The province's code when the address is in Iran and the province has a list, else ''. */
     function listedState(city) {
-        if (value(related(city, 'country')) !== 'IR') {
+        var country = related(city, 'country');
+        if (country && value(country) !== 'IR') {
             return '';
         }
 
@@ -227,13 +228,23 @@
 
         var combo = this;
 
-        // Keep the focus in the field, so it isn't validated on blur before the pick.
+        // Keep the focus in the field on desktop so blur doesn't fire before click;
+        // let touch gestures scroll the listbox naturally on mobile.
         function keepFocus(event) {
-            event.preventDefault();
+            if (event.pointerType !== 'touch') {
+                event.preventDefault();
+            }
             combo.pressing = true;
+        }
+        function releasePress() {
+            window.setTimeout(function () {
+                combo.pressing = false;
+            }, 0);
         }
         listbox.addEventListener('pointerdown', keepFocus);
         listbox.addEventListener('mousedown', keepFocus);
+        listbox.addEventListener('pointercancel', releasePress);
+        listbox.addEventListener('pointerup', releasePress);
         listbox.addEventListener('click', function (event) {
             var option = event.target.closest ? event.target.closest('[role="option"]') : null;
             combo.pressing = false;
@@ -243,6 +254,11 @@
         });
 
         city.setAttribute(MARK, id);
+        city.addEventListener('click', function () {
+            if (combo.state && combo.listbox.hidden && combo.city.value.trim() === '') {
+                combo.show('', -1);
+            }
+        });
         city.addEventListener('input', function (event) {
             combo.onInput(event);
         });

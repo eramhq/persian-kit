@@ -251,10 +251,33 @@ class ZWNJEditorModuleTest extends TestCase
         $this->assertTrue(true);
     }
 
-    public function test_enqueue_block_editor_script_skips_non_post_block_editor_screens(): void
+    public function test_enqueue_block_editor_script_loads_on_site_editor_and_widgets_screens(): void
+    {
+        foreach (['site-editor', 'widgets'] as $base) {
+            $screen = new class ($base) {
+                public function __construct(public string $base)
+                {
+                }
+
+                public function is_block_editor(): bool
+                {
+                    return true;
+                }
+            };
+
+            Functions\expect('get_current_screen')->once()->andReturn($screen);
+            Functions\expect('wp_enqueue_script')->once();
+
+            $this->makeModule()->enqueueBlockEditorScript();
+        }
+
+        $this->assertTrue(true);
+    }
+
+    public function test_enqueue_block_editor_script_skips_non_editor_screens(): void
     {
         $screen = new class {
-            public string $base = 'widgets';
+            public string $base = 'dashboard';
 
             public function is_block_editor(): bool
             {

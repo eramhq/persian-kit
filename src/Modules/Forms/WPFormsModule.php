@@ -82,6 +82,44 @@ class WPFormsModule extends AbstractModule
         $container->get(WPFormsDateField::class)->register();
         $container->get(WPFormsInputNormalizer::class)->register();
         $container->get(WPFormsFieldUsage::class)->register();
+        add_filter('wpforms_currencies', [self::class, 'addCurrencies']);
+    }
+
+    /**
+     * Adds Iranian Toman (IRT) and Rial (IRR) to WPForms' currency list.
+     *
+     * @param mixed $currencies
+     * @return mixed
+     */
+    public static function addCurrencies($currencies)
+    {
+        if (!is_array($currencies)) {
+            return $currencies;
+        }
+
+        if (!isset($currencies['IRT'])) {
+            $currencies['IRT'] = [
+                'name'                => __('Iranian Toman', 'persian-kit'),
+                'symbol'              => __('Toman', 'persian-kit'),
+                'symbol_pos'          => 'right',
+                'thousands_separator' => ',',
+                'decimal_separator'   => '.',
+                'decimals'            => 0,
+            ];
+        }
+
+        if (!isset($currencies['IRR'])) {
+            $currencies['IRR'] = [
+                'name'                => __('Iranian Rial', 'persian-kit'),
+                'symbol'              => __('Rial', 'persian-kit'),
+                'symbol_pos'          => 'right',
+                'thousands_separator' => ',',
+                'decimal_separator'   => '.',
+                'decimals'            => 0,
+            ];
+        }
+
+        return $currencies;
     }
 
     /**

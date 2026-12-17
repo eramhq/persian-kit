@@ -25,7 +25,7 @@ defined('ABSPATH') || exit;
                     <template x-if="note.example">
                         <p class="persian-kit-switch__example">
                             <code class="persian-kit-switch__code" x-text="note.example.before"></code>
-                            <span aria-hidden="true">←</span>
+                            <span aria-hidden="true"><?php echo is_rtl() ? '←' : '→'; ?></span>
                             <code class="persian-kit-switch__code" x-text="note.example.after"></code>
                         </p>
                     </template>
@@ -108,7 +108,7 @@ defined('ABSPATH') || exit;
                                             <li>
                                                 <span x-text="sample.label"></span>:
                                                 <span class="persian-kit-switch__before" x-text="sample.before"></span>
-                                                <span aria-hidden="true">←</span>
+                                                <span aria-hidden="true"><?php echo is_rtl() ? '←' : '→'; ?></span>
                                                 <span class="persian-kit-switch__after" x-text="sample.after"></span>
                                             </li>
                                         </template>

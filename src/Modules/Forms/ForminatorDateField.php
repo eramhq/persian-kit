@@ -122,8 +122,12 @@ class ForminatorDateField
             }
 
             $value = $processor->get_attribute('value');
-            if (!isset($options['min']) && $processor->get_attribute('data-past-dates') === 'disable' && is_string($value) && $value !== '') {
-                $options['min'] = (string) FormDateValues::toGregorian($value, $format);
+            if (!isset($options['min']) && $processor->get_attribute('data-past-dates') === 'disable') {
+                if (is_string($value) && $value !== '') {
+                    $options['min'] = (string) FormDateValues::toGregorian($value, $format);
+                } else {
+                    $options['disable_past'] = true;
+                }
             }
 
             foreach (DatePicker::attributes($options) as $name => $attributeValue) {
@@ -188,7 +192,8 @@ class ForminatorDateField
             $jalali = is_array($field) && is_string($value) ? self::jalaliDate($value, $field) : null;
 
             if ($jalali !== null) {
-                $content = str_replace($value, esc_html($jalali), $content);
+                $replacement = str_contains($content, '<') ? esc_html($jalali) : $jalali;
+                $content = str_replace($value, $replacement, $content);
             }
         }
 

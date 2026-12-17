@@ -35,6 +35,9 @@ class ShortCheckout
 
     private ?bool $applies = null;
 
+    /** @var array<int, \WC_Customer> */
+    private array $savedCustomers = [];
+
     public function __construct(?StorefrontRequest $request = null)
     {
         $this->request = $request ?? new StorefrontRequest();
@@ -53,6 +56,9 @@ class ShortCheckout
         // request the first time they are read, which can be before this is
         // decided.
         add_action('woocommerce_cart_loaded_from_session', [$this, 'markCartLoaded'], 100);
+        add_action('woocommerce_add_to_cart', [$this, 'resetApplies']);
+        add_action('woocommerce_cart_item_removed', [$this, 'resetApplies']);
+        add_action('woocommerce_cart_item_restored', [$this, 'resetApplies']);
         add_action('template_redirect', [$this, 'resetLocaleOnCheckout']);
 
         // Before the draft order copies the customer's address.
@@ -82,6 +88,11 @@ class ShortCheckout
         $cart = function_exists('WC') ? WC()->cart : null;
 
         return $this->applies = $cart instanceof \WC_Cart && self::nothingShips($cart);
+    }
+
+    public function resetApplies(): void
+    {
+        $this->applies = null;
     }
 
     public function markCartLoaded(): void
@@ -194,7 +205,8 @@ class ShortCheckout
             return;
         }
 
-        $saved = new \WC_Customer($customer->get_id());
+        $id = $customer->get_id();
+        $saved = $this->savedCustomers[$id] ??= new \WC_Customer($id);
 
         foreach (['billing', 'shipping'] as $group) {
             foreach (self::FIELDS as $key) {

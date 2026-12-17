@@ -185,6 +185,13 @@ export default function normalizeJob(config = {}) {
             this.backupConfirmed = false;
         },
 
+        pause() {
+            this.clearNextBatch();
+            this.running = false;
+            this.paused = true;
+            this.isResuming = true;
+        },
+
         async runNormalization() {
             this.clearNextBatch();
             this.done = false;
@@ -197,7 +204,7 @@ export default function normalizeJob(config = {}) {
                 });
                 this.applyStatus(data);
 
-                if (data.has_more) {
+                if (data.has_more && this.running) {
                     this.queueNextBatch();
                     return;
                 }

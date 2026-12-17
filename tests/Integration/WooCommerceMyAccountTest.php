@@ -55,7 +55,7 @@ class WooCommerceMyAccountTest extends WordPressIntegrationTestCase
         $this->assertSame('کریمی', $customer->get_billing_last_name());
         $this->assertSame('کرج', $customer->get_billing_city());
         $this->assertSame('1234567891', $customer->get_billing_postcode());
-        $this->assertSame('0912 345 6789', $customer->get_billing_phone());
+        $this->assertSame('09123456789', $customer->get_billing_phone());
     }
 
     public function test_an_invalid_iranian_phone_and_postcode_are_refused(): void

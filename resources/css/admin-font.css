@@ -234,7 +234,14 @@ body.rtl .wp-editor-area,
 body.rtl .wp-switch-editor,
 body.rtl .quicktags-toolbar input,
 /* WooCommerce admin.css: settings tabs get the system font. */
-body.rtl .nav-tab-wrapper .nav-tab {
+body.rtl .nav-tab-wrapper .nav-tab,
+/* WordPress login screen (wp-login.php). */
+body.login.rtl,
+body.login.rtl input,
+body.login.rtl button,
+body.login.rtl select,
+body.login.rtl .message,
+body.login.rtl .notice {
     font-family: var(--persian-kit-admin-font), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen-Sans, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
 }
 

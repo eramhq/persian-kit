@@ -40,7 +40,9 @@ class WooCommerceModule extends AbstractModule
             'enabled'                  => true,
             'checkout_normalize'       => true,
             'checkout_validate'        => true,
+            'checkout_mobile_only'     => false,
             'national_id'              => NationalIdField::OFF,
+            'national_id_allow_legal'  => false,
             'city_select'              => false,
             'allowed_states'           => [],
             'short_checkout'           => false,
@@ -117,7 +119,9 @@ class WooCommerceModule extends AbstractModule
             'enabled'                  => !empty($values['enabled']),
             'checkout_normalize'       => !empty($values['checkout_normalize']),
             'checkout_validate'        => !empty($values['checkout_validate']),
+            'checkout_mobile_only'     => !empty($values['checkout_mobile_only']),
             'national_id'              => in_array($nationalId, NationalIdField::MODES, true) ? $nationalId : NationalIdField::OFF,
+            'national_id_allow_legal'  => !empty($values['national_id_allow_legal']),
             'city_select'              => !empty($values['city_select']),
             'allowed_states'           => ProvinceLimit::sanitizeCodes($values['allowed_states'] ?? [], self::provinces()),
             'short_checkout'           => !empty($values['short_checkout']),
@@ -187,13 +191,16 @@ class WooCommerceModule extends AbstractModule
             return new OrderNumberInput();
         });
         $container->register(CheckoutValidator::class, function () {
-            return new CheckoutValidator();
+            return new CheckoutValidator((bool) $this->setting('checkout_mobile_only'));
         });
         $container->register(NationalIdField::class, function () {
-            return new NationalIdField((string) $this->setting('national_id'));
+            return new NationalIdField(
+                (string) $this->setting('national_id'),
+                (bool) $this->setting('national_id_allow_legal')
+            );
         });
         $container->register(CityField::class, function () {
-            return new CityField(PERSIAN_KIT_DIR . CityField::DATA_FILE);
+            return new CityField(PERSIAN_KIT_DIR . CityField::DATA_FILE, $this->allowedStates());
         });
         $container->register(ProvinceLimit::class, function () {
             return new ProvinceLimit($this->allowedStates());
@@ -228,7 +235,9 @@ class WooCommerceModule extends AbstractModule
     public function boot(ServiceContainer $container): void
     {
         $container->get(SchemaPrices::class)->register();
-        $container->get(WooDateDisplayFilter::class)->register();
+        if ($this->settings->module('date_conversion', 'enabled', true)) {
+            $container->get(WooDateDisplayFilter::class)->register();
+        }
 
         // Checkout runs on the front end, in the Store API and through admin-ajax;
         // order numbers are also typed into the tracking form and order search.

@@ -63,6 +63,7 @@ export default function importJob(config = {}) {
         reportOutcome: '',
         reportPage: 1,
         confirmingUndo: false,
+        confirmingForget: false,
         undoResult: null,
         nextBatchTimer: null,
         tab: tabId(),
@@ -245,9 +246,11 @@ export default function importJob(config = {}) {
 
         get reportFilters() {
             const counts = (this.report && this.report.counts) || {};
+            const total = Object.values(counts).reduce((sum, n) => sum + (Number(n) || 0), 0);
             const filter = (outcome, chip, text) => ({ outcome, chip, text: `${text} (${formatNumber(counts[outcome] || 0)})` });
 
             return [
+                { outcome: '', chip: 'auto', text: `${__('All', 'persian-kit')} (${formatNumber(total)})` },
                 filter('changed', 'same', __('Done', 'persian-kit')),
                 filter('not_imported', 'not_yet', __('Not imported', 'persian-kit')),
                 filter('attention', 'close', __('Needs attention', 'persian-kit')),
@@ -460,7 +463,18 @@ export default function importJob(config = {}) {
 
         async copy(text) {
             try {
-                await navigator.clipboard.writeText(text);
+                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const area = document.createElement('textarea');
+                    area.value = text;
+                    area.style.position = 'fixed';
+                    area.style.opacity = '0';
+                    document.body.appendChild(area);
+                    area.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(area);
+                }
                 this.copied = true;
                 setTimeout(() => {
                     this.copied = false;
@@ -468,6 +482,21 @@ export default function importJob(config = {}) {
             } catch (e) {
                 this.copied = false;
             }
+        },
+
+        async deactivateSource() {
+            if (!this.current || !this.current.deactivate || !this.current.deactivate.url || this.busy) {
+                return;
+            }
+            this.busy = true;
+            try {
+                await this.saveChoices();
+            } catch (e) {
+                this.fail(e, this.current.key);
+                this.busy = false;
+                return;
+            }
+            window.location.href = this.current.deactivate.url;
         },
 
         choices() {
@@ -649,8 +678,10 @@ export default function importJob(config = {}) {
 
             try {
                 await restFetch(`import/${this.current.key}/forget`, 'POST');
+                this.confirmingForget = false;
                 await this.refresh();
                 this.report = null;
+                this.close();
             } catch (e) {
                 this.fail(e, this.current.key);
             } finally {

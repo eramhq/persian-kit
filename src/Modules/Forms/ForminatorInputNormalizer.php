@@ -2,6 +2,8 @@
 
 namespace PersianKit\Modules\Forms;
 
+use PersianKit\Dependencies\Eram\Abzar\Exception\AbzarException;
+
 defined('ABSPATH') || exit;
 
 /**
@@ -99,6 +101,14 @@ class ForminatorInputNormalizer
             $date = FormDateValues::toGregorian($value, $format);
 
             return $date === null ? persian_kit_to_english_digits(trim($value)) : FormDateValues::inFormat($date, $format);
+        }
+
+        if (($field['type'] ?? '') === 'currency' && preg_match('/[،٬\x{060C}\x{066C}]|تومان|تومن|ریال/u', $value) === 1) {
+            try {
+                return (string) persian_kit_currency_parse($value)->inToman();
+            } catch (AbzarException) {
+                // Fall through to plain digit normalization.
+            }
         }
 
         if (in_array($field['type'] ?? '', self::DIGIT_TYPES, true)) {

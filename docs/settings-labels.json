@@ -22,7 +22,8 @@
     "half_space_fix": "Add half-spaces on save"
   },
   "admin_font": {
-    "font": "Font"
+    "font": "Font",
+    "login_font": "Also apply on the login screen"
   },
   "utilities": {
     "persian_slugs": "Use Persian slugs"
@@ -30,7 +31,9 @@
   "woocommerce": {
     "checkout_normalize": "Fix what customers type",
     "checkout_validate": "Check phone numbers and postcodes",
+    "checkout_mobile_only": "Require a mobile number",
     "national_id": "National ID",
+    "national_id_allow_legal": "Also accept 11-digit company legal IDs",
     "city_select": "City list for Iran",
     "allowed_states": "Provinces you deliver to",
     "short_checkout": "Shorter checkout when nothing needs shipping",

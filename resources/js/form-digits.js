@@ -131,6 +131,9 @@
     }, true);
 
     function onChange(event) {
+        if (event.isComposing) {
+            return;
+        }
         if (isField(event.target)) {
             fix(event.target);
         }
@@ -138,6 +141,7 @@
 
     document.addEventListener('input', onChange, true);
     document.addEventListener('change', onChange, true);
+    document.addEventListener('compositionend', onChange, true);
 
     window.PersianKitFormDigits = {
         /** Adds inputs, by a selector that includes their form. */

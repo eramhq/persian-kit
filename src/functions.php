@@ -7,6 +7,7 @@ use PersianKit\Dependencies\Eram\Abzar\Format\NumberToWords;
 use PersianKit\Dependencies\Eram\Abzar\Format\OrdinalNumber;
 use PersianKit\Dependencies\Eram\Abzar\Format\TimeAgo;
 use PersianKit\Dependencies\Eram\Abzar\Format\WordsToNumber;
+use PersianKit\Dependencies\Eram\Abzar\Money\Amount;
 use PersianKit\Dependencies\Eram\Abzar\Money\Currency;
 use PersianKit\Dependencies\Eram\Abzar\Money\Unit;
 use PersianKit\Dependencies\Eram\Abzar\Text\CharNormalizer;
@@ -183,7 +184,7 @@ function persian_kit_number_format(int|float|string $number, string $separator =
     return NumberFormatter::withSeparators($number, $separator);
 }
 
-function persian_kit_number_to_words(int|float $number): string
+function persian_kit_number_to_words(int|float|string $number): string
 {
     return NumberToWords::convert($number);
 }
@@ -228,6 +229,11 @@ function persian_kit_currency_format(
 function persian_kit_currency_convert(int|float $amount, string $from, string $to): int|float
 {
     return Currency::convert($amount, persian_kit_currency_unit($from), persian_kit_currency_unit($to));
+}
+
+function persian_kit_currency_parse(string $input, string $defaultUnit = 'toman'): Amount
+{
+    return Currency::parse($input, persian_kit_currency_unit($defaultUnit));
 }
 
 /**

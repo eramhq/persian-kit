@@ -117,21 +117,20 @@ test('ACF dates are kept as Ymd', async () => {
     assert.equal(input.value, '20261002');
 });
 
-test('date and time fields add a time input and keep Y-m-d H:i:s', async () => {
+test('date and time fields use intl-datepicker built-in time and keep Y-m-d H:i:s', async () => {
     const window = await page('<form><input name="acf[field_2]" data-persian-kit-date data-persian-kit-date-format="Y-m-d H:i:s" value="2026-03-21 08:15:00"></form>');
     const { document } = window;
     const input = document.querySelector('input[name="acf[field_2]"]');
-    const time = document.querySelector('input.persian-kit-date-time');
+    const picker = document.querySelector('intl-datepicker');
 
-    assert.equal(time.type, 'time');
-    assert.equal(time.value, '08:15');
-    assert.equal(time.getAttribute('aria-label'), 'ساعت');
+    assert.equal(document.querySelector('input.persian-kit-date-time'), null);
+    assert.equal(picker.getAttribute('time'), 'minute');
+    assert.equal(picker.value, '2026-03-21T08:15');
 
-    document.querySelector('intl-datepicker').setValue('2026-10-02');
+    picker.setValue('2026-10-02T08:15');
     assert.equal(input.value, '2026-10-02 08:15:00');
 
-    time.value = '17:40';
-    time.dispatchEvent(new window.Event('change', { bubbles: true }));
+    picker.setValue('2026-10-02T17:40');
     assert.equal(input.value, '2026-10-02 17:40:00');
 });
 
@@ -218,9 +217,8 @@ test('a Jalali value in the field is shown, and kept until a date is picked', as
     const { document } = window;
     const pickers = [...document.querySelectorAll('intl-datepicker')];
 
-    assert.deepEqual(pickers.map((picker) => picker.value), ['2026-10-02', '2026-10-02', '2026-10-02', '2026-10-02']);
+    assert.deepEqual(pickers.map((picker) => picker.value), ['2026-10-02', '2026-10-02', '2026-10-02', '2026-10-02T08:15']);
     assert.equal(pickers[0].displayValue, '۱۴۰۵/۰۷/۱۰');
-    assert.equal(document.querySelector('input.persian-kit-date-time').value, '08:15');
 
     // The server converts a value nobody changed (DateInputParser).
     assert.equal(document.querySelector('input[name="b"]').value, '۱۴۰۵/۰۷/۱۰');
@@ -276,8 +274,7 @@ test('refresh() reads a value a script wrote, without events', async () => {
 
     at.value = '2026-10-02 17:40:00';
     PersianKitDateField.refresh(at);
-    assert.equal(PersianKitDateField.picker(at).value, '2026-10-02');
-    assert.equal(document.querySelector('input.persian-kit-date-time').value, '17:40');
+    assert.equal(PersianKitDateField.picker(at).value, '2026-10-02T17:40');
 
     assert.deepEqual(events, []);
 

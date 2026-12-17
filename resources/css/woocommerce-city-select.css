@@ -15,7 +15,7 @@
     list-style: none;
     background: Canvas;
     color: CanvasText;
-    border: 1px solid rgba(0, 0, 0, 0.2);
+    border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
     border-radius: 4px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     text-align: start;

@@ -12,6 +12,8 @@
 
     var SELECTOR = [
         '.wpforms-field-number input',
+        '.wpforms-field-phone input',
+        '.wpforms-field-address-postal input',
         '.wpforms-field-payment-single input[type="text"]',
         '.wpforms-field-persian-kit-mobile input',
         '.wpforms-field-persian-kit-national-id input',

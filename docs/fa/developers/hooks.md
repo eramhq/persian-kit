@@ -138,6 +138,18 @@ false واحد گره را نگه می‌دارد و به IRR تبدیل نمی�
 
 false مقدار قالب‌بندی‌شده این فیلد ACF را میلادی نگه می‌دارد.
 
+## persian_kit_search_filter
+
+`filter` — `bool $expand, WP_Query $query`
+
+تعیین اینکه کیت فارسی شرط `LIKE` جستجو را برای حروف فارسی/عربی (`ی`/`ک` و `ي`/`ك`) و اعداد فارسی/انگلیسی گسترش دهد یا نه. شامل جستجوی اصلی و جستجوهای ثانویه/AJAX می‌شود.
+
+## persian_kit_woocommerce_phone_format
+
+`filter` — `string $format, string $ascii`
+
+قالب ذخیره شماره تلفن معتبر ایران در تسویه‌حساب: `'local'` (`09xxxxxxxxx`، پیش‌فرض برای سازگاری با درگاه‌های پرداخت و پنل‌های پیامک ایرانی) یا `'e164'` (`+989xxxxxxxxx`).
+
 ## persian_kit_conflict_policies
 
 `filter` — `array $policies`

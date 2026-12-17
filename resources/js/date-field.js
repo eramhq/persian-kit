@@ -11,15 +11,17 @@
  *
  * Attributes read from the input:
  *   data-persian-kit-date-format   'Y-m-d' (default), 'Ymd', 'Y-m-d H:i:s',
- *                                  which adds a time field, or day, month and
- *                                  year in any order with -, / or . between
- *                                  them, such as 'd/m/Y' (Forminator)
+ *                                  which enables the picker's built-in time
+ *                                  controls, or day, month and year in any
+ *                                  order with -, / or . between them, such
+ *                                  as 'd/m/Y' (Forminator)
  *   data-persian-kit-date-type     'date' (default), 'range', 'multiple',
  *                                  'month' or 'year'; types other than 'date'
  *                                  submit the picker's own value unchanged
  *   data-persian-kit-date-min/-max ISO dates; default to the input's min/max
  *   data-persian-kit-date-disable-past, data-persian-kit-date-disable-future
  *   data-persian-kit-date-locale   default window.persianKitDateField.locale
+ *   data-persian-kit-date-theme    'light', 'dark' or 'auto' (default from config)
  *   data-persian-kit-date-hint     'off' hides the typing hint under the
  *                                  field (screen readers still read it) and
  *                                  makes the picker as wide as a date
@@ -241,6 +243,14 @@
         if (type !== 'date') {
             picker.setAttribute('type', type);
         }
+        if (withTime) {
+            picker.setAttribute('time', 'minute');
+        }
+        var defaultTheme = document.body && document.body.classList.contains('wp-admin') ? 'light' : 'auto';
+        var theme = option(input, 'theme') || config.theme || defaultTheme;
+        if (theme === 'light' || theme === 'dark' || theme === 'auto') {
+            picker.setAttribute('theme', theme);
+        }
 
         var min = option(input, 'min') || input.getAttribute('min');
         var max = option(input, 'max') || input.getAttribute('max');
@@ -283,33 +293,27 @@
             });
         }
 
-        var time = null;
-        if (withTime) {
-            time = document.createElement('input');
-            time.type = 'time';
-            time.className = 'persian-kit-date-time';
-            time.setAttribute('aria-label', labels.time || 'Time');
-            ['disabled', 'readonly'].forEach(function (name) {
-                if (input.hasAttribute(name)) {
-                    time.setAttribute(name, '');
-                }
-            });
-        }
-
-        function show(value) {
+        function pickerValueFor(value) {
             if (type !== 'date') {
-                if (value) {
-                    picker.setAttribute('value', value);
-                }
-                return;
+                return value || '';
             }
 
             var parsed = parse(value, format);
-            if (parsed) {
-                picker.setAttribute('value', parsed.date);
+            if (!parsed) {
+                return '';
             }
-            if (time) {
-                time.value = parsed ? parsed.time : '';
+
+            if (withTime) {
+                return parsed.date + 'T' + (parsed.time || '00:00');
+            }
+
+            return parsed.date;
+        }
+
+        function show(value) {
+            var initialPickerValue = pickerValueFor(value);
+            if (initialPickerValue) {
+                picker.setAttribute('value', initialPickerValue);
             }
         }
 
@@ -324,7 +328,14 @@
             var value = picker.value || '';
 
             if (type === 'date' && value !== '') {
-                value = serialize(value, time ? time.value : '', format);
+                var datePart = value;
+                var timePart = '';
+                var tIndex = value.indexOf('T');
+                if (tIndex !== -1) {
+                    datePart = value.slice(0, tIndex);
+                    timePart = value.slice(tIndex + 1);
+                }
+                value = serialize(datePart, timePart, format);
             }
 
             if (input.value === value) {
@@ -336,11 +347,10 @@
             input.dispatchEvent(new Event('change', { bubbles: true }));
         }
 
-        // The field's current value into the picker and the time input,
-        // without writing the field or firing events.
+        // The field's current value into the picker, without writing the
+        // field or firing events.
         function refresh() {
-            var parsed = type === 'date' ? parse(input.value, format) : null;
-            var pickerValue = type === 'date' ? (parsed ? parsed.date : '') : input.value;
+            var pickerValue = pickerValueFor(input.value);
 
             quiet = true;
             try {
@@ -352,26 +362,16 @@
             } finally {
                 quiet = false;
             }
-
-            if (time) {
-                time.value = parsed ? parsed.time : '';
-            }
         }
 
         show(initial);
 
         wrapper.appendChild(picker);
-        if (time) {
-            wrapper.appendChild(time);
-        }
         input.parentNode.insertBefore(wrapper, input);
         input.type = 'hidden';
         bound.set(input, { picker: picker, refresh: refresh });
 
         picker.addEventListener('intl-change', sync);
-        if (time) {
-            time.addEventListener('change', sync);
-        }
 
         // form.reset() leaves a hidden input's value alone; Contact Form 7
         // resets the form after sending it.

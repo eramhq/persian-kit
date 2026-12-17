@@ -9,23 +9,23 @@ defined('ABSPATH') || exit;
 class JalaliFormatter
 {
     private const NATIVE_TOKENS = [
-        'B',
-        'h',
-        'H',
-        'g',
-        'G',
-        'i',
-        's',
-        'I',
-        'U',
-        'u',
-        'v',
-        'Z',
-        'O',
-        'P',
-        'p',
-        'e',
-        'T',
+        'B' => true,
+        'h' => true,
+        'H' => true,
+        'g' => true,
+        'G' => true,
+        'i' => true,
+        's' => true,
+        'I' => true,
+        'U' => true,
+        'u' => true,
+        'v' => true,
+        'Z' => true,
+        'O' => true,
+        'P' => true,
+        'p' => true,
+        'e' => true,
+        'T' => true,
     ];
 
     /**
@@ -162,11 +162,12 @@ class JalaliFormatter
         $year = $jalali->year();
         $month = $jalali->month();
         $day = $jalali->day();
-        $weekday = (int) $dateTime->format('w');
-        $dayOfYear = $jalali->dayOfYear();
+        // Daynum WeekDay is ISO (1=Mon..7=Sun); % 7 matches PHP's 'w' (0=Sun..6=Sat).
+        $weekday = $instant->weekDay()->value % 7;
         $jalaliWeekday = self::jalaliWeekdayNumber($weekday);
-        $names = CalendarNames::current();
-        $morning = (int) $dateTime->format('G') < 12;
+        $morning = $instant->hour() < 12;
+        $dayOfYear = null;
+        $names = null;
 
         $output = '';
         $length = strlen($format);
@@ -184,35 +185,35 @@ class JalaliFormatter
                 continue;
             }
 
-            if (in_array($token, self::NATIVE_TOKENS, true)) {
+            if (isset(self::NATIVE_TOKENS[$token])) {
                 $output .= $dateTime->format($token);
                 continue;
             }
 
             $output .= match ($token) {
                 'd' => sprintf('%02d', $day),
-                'D' => $names['weekdays_short'][$weekday],
+                'D' => ($names ??= CalendarNames::current())['weekdays_short'][$weekday],
                 'j' => (string) $day,
-                'l' => $names['weekdays'][$weekday],
+                'l' => ($names ??= CalendarNames::current())['weekdays'][$weekday],
                 'N' => (string) $jalaliWeekday,
-                'S' => $names['ordinal'],
+                'S' => ($names ??= CalendarNames::current())['ordinal'],
                 'w' => (string) ($jalaliWeekday - 1),
-                'z' => (string) $dayOfYear,
-                'W' => (string) (intdiv($dayOfYear, 7) + 1),
-                'F' => $names['months'][$month],
+                'z' => (string) ($dayOfYear ??= $jalali->dayOfYear()),
+                'W' => (string) (intdiv($dayOfYear ??= $jalali->dayOfYear(), 7) + 1),
+                'F' => ($names ??= CalendarNames::current())['months'][$month],
                 'm' => sprintf('%02d', $month),
-                'M' => $names['months_short'][$month],
+                'M' => ($names ??= CalendarNames::current())['months_short'][$month],
                 'n' => (string) $month,
                 't' => (string) $jalali->daysInMonth(),
                 'L' => $jalali->isLeapYear() ? '1' : '0',
                 'o', 'Y' => (string) $year,
                 'y' => sprintf('%02d', $year % 100),
-                'a' => $morning ? $names['am'] : $names['pm'],
-                'A' => $morning ? $names['am_long'] : $names['pm_long'],
+                'a' => $morning ? ($names ??= CalendarNames::current())['am'] : ($names ??= CalendarNames::current())['pm'],
+                'A' => $morning ? ($names ??= CalendarNames::current())['am_long'] : ($names ??= CalendarNames::current())['pm_long'],
                 'c' => sprintf('%04d-%02d-%02dT%s', $year, $month, $day, $dateTime->format('H:i:sP')),
                 'r' => sprintf(
                     '%s, %02d %s %d %s',
-                    $names['weekdays_short'][$weekday],
+                    ($names ??= CalendarNames::current())['weekdays_short'][$weekday],
                     $day,
                     $names['months_short'][$month],
                     $year,

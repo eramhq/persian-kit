@@ -25,6 +25,9 @@ class CityField
 
     private string $dataFile;
 
+    /** @var list<string> Province codes to include when restricting delivery provinces. */
+    private array $allowedStates;
+
     /** @var array<string, list<string>>|null */
     private ?array $cities = null;
 
@@ -32,16 +35,21 @@ class CityField
 
     private bool $enqueued = false;
 
-    public function __construct(string $dataFile)
+    /**
+     * @param list<string> $allowedStates
+     */
+    public function __construct(string $dataFile, array $allowedStates = [])
     {
         $this->dataFile = $dataFile;
+        $this->allowedStates = $allowedStates;
     }
 
     public function register(): void
     {
         add_action('wp_enqueue_scripts', [$this, 'enqueueOnAddressPages']);
-        // The checkout block can sit on any page, not only WooCommerce's own.
+        // The checkout and cart blocks can sit on any page, not only WooCommerce's own.
         add_filter('render_block_woocommerce/checkout', [$this, 'enqueueWithBlock']);
+        add_filter('render_block_woocommerce/cart', [$this, 'enqueueWithBlock']);
 
         // Block checkout: before the draft order copies the customer's address.
         add_action('woocommerce_store_api_checkout_update_customer_from_request', [$this, 'nameCustomerCities']);
@@ -187,8 +195,13 @@ class CityField
             true
         );
 
+        $cities = $this->cities();
+        if ($this->allowedStates !== []) {
+            $cities = array_intersect_key($cities, array_flip($this->allowedStates));
+        }
+
         $data = [
-            'cities' => $this->cities(),
+            'cities' => $cities,
             'i18n'   => [
                 'label'     => __('City suggestions', 'persian-kit'),
                 'oneResult' => __('1 city suggested.', 'persian-kit'),
@@ -241,7 +254,7 @@ class CityField
         }
 
         if (is_cart()) {
-            return !has_block('woocommerce/cart');
+            return true;
         }
 
         return is_checkout() && !is_wc_endpoint_url();

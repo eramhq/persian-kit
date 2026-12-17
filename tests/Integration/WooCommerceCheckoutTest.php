@@ -58,7 +58,7 @@ class WooCommerceCheckoutTest extends WordPressIntegrationTestCase
 
         $this->assertSame('علی', $order->get_billing_first_name());
         $this->assertSame('کریمی', $order->get_billing_last_name());
-        $this->assertSame('0912 345 6789', $order->get_billing_phone());
+        $this->assertSame('09123456789', $order->get_billing_phone());
         $this->assertSame('1234567891', $order->get_billing_postcode());
         $this->assertSame(self::NATIONAL_ID, NationalIdField::get($order));
         $this->assertSame(self::NATIONAL_ID, $order->get_meta(NationalIdField::META_KEY));

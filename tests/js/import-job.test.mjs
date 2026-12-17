@@ -279,7 +279,7 @@ test('The report pages through one outcome at a time', async () => {
 
     assert.equal(instance.reportOutcome, 'attention');
     assert.match(calls.at(-1).url, /report\?outcome=attention&page=1$/);
-    assert.deepEqual(instance.reportFilters.map((filter) => filter.text), ['Done (120)', 'Not imported (0)', 'Needs attention (3)']);
+    assert.deepEqual(instance.reportFilters.map((filter) => filter.text), ['All (123)', 'Done (120)', 'Not imported (0)', 'Needs attention (3)']);
 });
 
 test('The letter fix still reads its status through the shared REST client', async () => {

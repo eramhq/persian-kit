@@ -13,6 +13,8 @@ class WooOrderMonthFilter
     private const QUERY_VAR = 'persian_kit_wc_month';
     private const SCREEN_LEGACY = 'edit-shop_order';
     private const SCREEN_HPOS = 'woocommerce_page_wc-orders';
+    private const OLDEST_ORDER_TRANSIENT = 'persian_kit_woo_oldest_order_ts';
+    private const MIN_YEAR = 1990;
 
     /**
      * The legacy (posts-based) orders screen is covered by
@@ -25,6 +27,16 @@ class WooOrderMonthFilter
         add_filter('woocommerce_order_list_table_prepare_items_query_args', [$this, 'filterOrderQueryArgs'], 20);
         add_action('current_screen', [$this, 'disableCoreMonthsFilter']);
         add_action('admin_enqueue_scripts', [$this, 'enqueueAssets']);
+        add_action('woocommerce_new_order', [$this, 'clearOldestOrderCache']);
+        add_action('woocommerce_delete_order', [$this, 'clearOldestOrderCache']);
+        add_action('woocommerce_trash_order', [$this, 'clearOldestOrderCache']);
+    }
+
+    public function clearOldestOrderCache(): void
+    {
+        if (function_exists('delete_transient')) {
+            delete_transient(self::OLDEST_ORDER_TRANSIENT);
+        }
     }
 
     public function enqueueAssets(): void
@@ -124,22 +136,17 @@ class WooOrderMonthFilter
             return [];
         }
 
-        $orderIds = wc_get_orders([
-            'limit' => 1,
-            'orderby' => 'date',
-            'order' => 'ASC',
-            'return' => 'ids',
-        ]);
-
-        // 'return' => 'ids' yields IDs, though the stubs type the result as orders.
-        $first = is_array($orderIds) ? reset($orderIds) : false;
-        $oldestId = $first instanceof \WC_Abstract_Order ? $first->get_id() : (int) $first;
-        $oldestOrder = $oldestId > 0 ? $this->loadOrder($oldestId) : null;
-        if (!$oldestOrder || !method_exists($oldestOrder, 'get_date_created') || !$oldestOrder->get_date_created()) {
+        $oldestTimestamp = $this->oldestOrderTimestamp();
+        if ($oldestTimestamp === null) {
             return [];
         }
 
-        $oldestMonth = CivilDateTime::fromDateTime($oldestOrder->get_date_created())->jalali()->startOfMonth()->withTime(0, 0, 0);
+        $oldestDate = (new \DateTimeImmutable('@' . $oldestTimestamp))->setTimezone(wp_timezone());
+        if ((int) $oldestDate->format('Y') < self::MIN_YEAR) {
+            $oldestDate = new \DateTimeImmutable(self::MIN_YEAR . '-01-01 00:00:00', wp_timezone());
+        }
+
+        $oldestMonth = CivilDateTime::fromDateTime($oldestDate)->jalali()->startOfMonth()->withTime(0, 0, 0);
         $currentMonth = CivilDateTime::fromDateTime($this->currentDateTime())->jalali()->startOfMonth()->withTime(0, 0, 0);
 
         $options = [];
@@ -159,6 +166,36 @@ class WooOrderMonthFilter
         }
 
         return $options;
+    }
+
+    private function oldestOrderTimestamp(): ?int
+    {
+        $cached = function_exists('get_transient') ? get_transient(self::OLDEST_ORDER_TRANSIENT) : false;
+        if (is_int($cached) || (is_string($cached) && ctype_digit($cached))) {
+            $ts = (int) $cached;
+
+            return $ts > 0 ? $ts : null;
+        }
+
+        $orderIds = wc_get_orders([
+            'limit' => 1,
+            'orderby' => 'date',
+            'order' => 'ASC',
+            'return' => 'ids',
+        ]);
+
+        // 'return' => 'ids' yields IDs, though the stubs type the result as orders.
+        $first = is_array($orderIds) ? reset($orderIds) : false;
+        $oldestId = $first instanceof \WC_Abstract_Order ? $first->get_id() : (int) $first;
+        $oldestOrder = $oldestId > 0 ? $this->loadOrder($oldestId) : null;
+        $created = ($oldestOrder && method_exists($oldestOrder, 'get_date_created')) ? $oldestOrder->get_date_created() : null;
+        $ts = $created instanceof \DateTimeInterface ? $created->getTimestamp() : 0;
+
+        if (function_exists('set_transient')) {
+            set_transient(self::OLDEST_ORDER_TRANSIENT, $ts, defined('HOUR_IN_SECONDS') ? HOUR_IN_SECONDS : 3600);
+        }
+
+        return $ts > 0 ? $ts : null;
     }
 
     protected function currentDateTime(): \DateTimeInterface

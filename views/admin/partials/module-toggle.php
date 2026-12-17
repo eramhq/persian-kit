@@ -45,9 +45,9 @@ $descId       = 'persian-kit-module-' . $moduleKey . '-description';
             </span>
         <?php endif; ?>
         <div class="persian-kit-module__info">
-            <span class="persian-kit-module__name" id="<?php echo esc_attr($nameId); ?>">
+            <h2 class="persian-kit-module__name" id="<?php echo esc_attr($nameId); ?>">
                 <?php echo esc_html($moduleLabel); ?>
-            </span>
+            </h2>
             <?php if ($moduleDescription !== '') : ?>
                 <span class="persian-kit-module__description" id="<?php echo esc_attr($descId); ?>">
                     <?php echo esc_html($moduleDescription); ?>
@@ -62,6 +62,7 @@ $descId       = 'persian-kit-module-' . $moduleKey . '-description';
                 type="checkbox"
                 name="persian_kit_settings[<?php echo esc_attr($moduleKey); ?>][enabled]"
                 value="1"
+                role="switch"
                 aria-labelledby="<?php echo esc_attr($nameId); ?>"
                 <?php if ($moduleDescription !== '') : ?>
                     aria-describedby="<?php echo esc_attr($descId); ?>"

@@ -16,6 +16,9 @@ class WooOrderMonthFilterTest extends TestCase
 
         Functions\when('sanitize_text_field')->returnArg();
         Functions\when('wp_unslash')->returnArg();
+        Functions\when('get_transient')->justReturn(false);
+        Functions\when('set_transient')->justReturn(true);
+        Functions\when('delete_transient')->justReturn(true);
     }
 
     protected function tearDown(): void
